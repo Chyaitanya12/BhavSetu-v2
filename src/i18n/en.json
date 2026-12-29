@@ -1,0 +1,158 @@
+{
+  "app": {
+    "title": "BhavSetu",
+    "subtitle": "Wholesale and retail vegetable rates in Nanded",
+    "demoNotice": "Prices are for reference or demonstration only. Confirm the current rate with the seller.",
+    "referenceNotice": "Reference rates for {{market}} are from {{date}}. Prices may have changed."
+  },
+  "nav": {
+    "rates": "Rates",
+    "basket": "Basket",
+    "trends": "Price trends",
+    "vendors": "Farmers and vendors",
+    "manage": "Manage data"
+  },
+  "common": {
+    "language": "Language",
+    "selectLanguage": "Choose a language",
+    "languages": {
+      "en": "EN",
+      "hi": "हिन्दी",
+      "mr": "मराठी"
+    },
+    "english": "English",
+    "search": "Search",
+    "clear": "Clear",
+    "save": "Save",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "close": "Close",
+    "retry": "Try again",
+    "unavailable": "N/A",
+    "updatedAt": "Updated on {{date}}",
+    "units": {
+      "kg": "kg",
+      "g": "g",
+      "quintal": "quintal"
+    }
+  },
+  "market": {
+    "select": "Select market",
+    "search": "Search by market or taluka",
+    "tiers": {
+      "main_mandi": "Main mandis",
+      "city_local": "City markets",
+      "taluka_apmc": "Nearby talukas and APMCs"
+    },
+    "weeklyBazar": "Weekly market",
+    "schedule": {
+      "daily": "Daily trading is assumed. Check locally before visiting.",
+      "unverified": "Weekly market days have not been confirmed."
+    },
+    "noRates": "No rates available for {{market}}."
+  },
+  "rates": {
+    "wholesale": "Wholesale rate",
+    "retail": "Retail rate",
+    "search": "Search by vegetable name or alias",
+    "vegetableCount": "Vegetables with rates: {{count}}",
+    "comparableCount": "Comparable pairs: {{count}}",
+    "averageMarkup": "Average markup",
+    "markup": "Retail markup: {{percent}}%",
+    "difference": "Difference: ₹{{amount}} per kg",
+    "perKg": "₹{{price}}/kg",
+    "observedDate": "Rate on {{date}}",
+    "source": "Source: {{source}}",
+    "sources": {
+      "apmc": "APMC",
+      "seed_reference": "Bundled reference"
+    },
+    "noComparison": "Matching wholesale and retail rates are unavailable for this market and date.",
+    "staleNotice": "This rate is from {{date}}. Check the current price before buying."
+  },
+  "badges": {
+    "reference": "Reference data",
+    "synthetic_demo": "Demo data",
+    "unverified": "Not verified",
+    "stale": "Older than two days",
+    "dateMismatch": "Different dates"
+  },
+  "basket": {
+    "title": "Household basket",
+    "add": "Add {{name}} to basket",
+    "remove": "Remove {{name}} from basket",
+    "quantity": "Quantity",
+    "empty": "Your basket is empty.",
+    "wholesaleTotal": "Wholesale total",
+    "retailTotal": "Retail total",
+    "estimatedDifference": "Estimated difference: ₹{{amount}}",
+    "incomplete": "Partial total. Items without a price: {{count}}."
+  },
+  "trends": {
+    "title": "Price trends for {{name}}",
+    "period": "Last {{days}} days",
+    "date": "Date",
+    "table": "View rates as a table",
+    "insufficient": "There are too few rates to show a trend.",
+    "demoNotice": "This chart uses simulated prices for {{days}} days. It does not show actual market history."
+  },
+  "vendors": {
+    "farmer": "Farmer",
+    "vendor": "Vendor",
+    "availability": {
+      "available": "Available",
+      "low": "Limited stock",
+      "out_of_stock": "Out of stock"
+    },
+    "delivery": {
+      "pickup": "Pick up in person",
+      "local_delivery": "Local delivery"
+    },
+    "minimum": "Minimum order: {{quantity}} {{unit}}",
+    "askingPrice": "Seller’s price",
+    "demoNotice": "These profiles are fictional. Choose the recipient yourself in WhatsApp."
+  },
+  "whatsapp": {
+    "preview": "Preview order slip",
+    "copy": "Copy message",
+    "open": "Open WhatsApp",
+    "demoHeader": "Sample order for {{market}}",
+    "greeting": "Hello! I’d like to buy these vegetables.",
+    "item": "{{name}} — {{quantity}} {{unit}}",
+    "confirm": "Please confirm availability and current prices. Thank you!",
+    "excluded": "Items left out because the seller does not offer them: {{count}}."
+  },
+  "manage": {
+    "title": "Manage rates and listings",
+    "admin": "Enter rates manually",
+    "vendor": "Update seller listings",
+    "community": "Report a market rate",
+    "import": "Import rates",
+    "export": "Export as {{format}}",
+    "localNotice": "Changes are saved only in this browser.",
+    "deviation": "Difference from baseline: {{deviation}}%",
+    "pending_review": "Pending review",
+    "outlier": "Check this unusual rate before accepting it.",
+    "preview": "Preview changes",
+    "apply": "Confirm and apply",
+    "resetDemo": "Reset demo data"
+  },
+  "validation": {
+    "required": "This field is required.",
+    "price": "Enter a price of zero or more.",
+    "quantity": "Enter a quantity greater than zero.",
+    "date": "Enter a valid date.",
+    "futureDate": "The observation date cannot be in the future.",
+    "priceRange": "The modal rate must be between the minimum and maximum rates.",
+    "unknownMarket": "Market not found: {{market}}",
+    "unknownCommodity": "Vegetable not found: {{name}}",
+    "sheetUrl": "Use an HTTPS link to a published Google Sheet in CSV format."
+  },
+  "errors": {
+    "storage": "Changes may be lost when you close this tab.",
+    "localeFallback": "The selected language is unavailable. Showing {{language}}.",
+    "importFailed": "Import failed. Your saved rates are unchanged.",
+    "sheetUnavailable": "Could not read the sheet. Upload a CSV file instead.",
+    "whatsapp": "Could not open WhatsApp. Copy the message to share it."
+  }
+}
