@@ -21,6 +21,21 @@ BhavSetu is an open-source, local-first web app for the GeeksforGeeks × OpenAI 
 
 Payment gateways, real user authentication or passwords, live scraping, a multi-user cloud backend, real personal phone numbers and other personally identifiable information (PII).
 
+## Planned npm scripts (PR-02)
+
+PR-02 will provide the six scripts defined in [AGENTS.md](../AGENTS.md#exact-commands-planned-for-pr-02).
+
+| Command | Action |
+| --- | --- |
+| `npm run dev` | Start the local Vite dev server |
+| `npm run typecheck` | Run `tsc --noEmit` |
+| `npm run lint` | Run `eslint .` |
+| `npm run test` | Run `vitest run` |
+| `npm run build` | Run `tsc -b && vite build` |
+| `npm run check` | Run `typecheck`, `lint`, `test` and `build` in sequence |
+
+Run `npm run check` before finalizing any non-docs pull request.
+
 ## Market Hierarchy
 
 | Tier | Group | Count | Markets |
@@ -29,7 +44,11 @@ Payment gateways, real user authentication or passwords, live scraping, a multi-
 | 2 | City Local Markets | 6 | Vazirabad, New Mondha, Taroda Budruk, Anand Nagar Chowk, Deglour Naka, CIDCO |
 | 3 | Nearby Talukas/APMCs | 15 | Mudkhed, Hadgaon (Tamsa), Naigaon, Bhokar, Mukhed, Kinwat, Dharmabad, Loha, Kandhar, Biloli, Deglur, Himayatnagar, Mahur, Umri, Ardhapur |
 
-Use 23 stable market IDs. Keep Deglour Naka distinct from Deglur. Count Hadgaon (Tamsa) once. Weekly (athavadi) bazar days start with `weeklyBazarStatus: "unverified"`. Show no trading-day or open-today claim until locally confirmed. Record the source and confirmation date before displaying a verified schedule.
+Use 23 stable market IDs. Keep Deglour Naka distinct from Deglur. Count Hadgaon (Tamsa) once.
+
+- Tier 1 (`main_mandi`) uses `weeklyBazarStatus: "daily"` as a seed assumption only. Label the schedule as unconfirmed.
+- Tiers 2 and 3 (`city_local` and `taluka_apmc`) start with `weeklyBazarStatus: "unverified"`.
+- All three tiers start with `weeklyBazarDays: []`. Neither status establishes that a market is open today. Show trading days or opening claims only after local confirmation with a recorded source and confirmation date.
 
 ## Data Model
 
@@ -45,6 +64,31 @@ Plan Zod-validated schemas in `src/lib/schemas.ts`. Validate seed data, stored r
 | `CommunityReport` | Proposed rate, baseline value and source, signed deviation, outlier flag and review status |
 | `ImportBatch` | Batch ID, source type, parsed rows, normalized preview, row errors, duplicate decisions and apply status |
 
+### Bundled JSON contract for PR-02
+
+Validate each file under `data/` as an object with `schemaVersion: 1` and the fields below. Counts describe the bundled snapshots. Apply these seed-specific values only when loading the bundled files.
+
+| File | Root fields and collections |
+| --- | --- |
+| `markets.json` | `region`, `lastReviewed` (business date), `markets` (23 Market records) |
+| `rates-seed.json` | `currency: "INR"`, `disclaimer`, `commodities` (7 Commodity records), `rates` (14 RateEntry records) |
+| `vendors-seed.json` | `isSyntheticDemo: true`, `disclaimer`, `vendors` (3 VendorProfile records) |
+| `trends-demo.json` | `isSyntheticDemo: true`, `verificationStatus: "synthetic_demo"`, `currency: "INR"`, `unit: "kg"`, `disclaimer`, `series` (3 TrendSeries records) |
+
+The fields below are required. Only `variety` and `grade` accept null. Each collection uses unique string IDs where an `id` field is present. Resolve every `marketId` against `markets[].id` and every `commodityId` against `commodities[].id`. Localized names contain nonempty `en`, `hi` and `mr` strings. Each `searchAliases` value is an array of strings.
+
+| Record | Fields and rules |
+| --- | --- |
+| Market | `id`, localized `name`, `searchAliases`, `tier`, `taluka`, boolean `hasWholesaleAuction`, `weeklyBazarDays`, `weeklyBazarStatus` and `notes`. Apply the tier rules above. |
+| Commodity | `id`, localized `name`, `category: "vegetable"`, `unit: "kg"` and `searchAliases`. |
+| RateEntry | `marketId`, `commodityId`, `variety` and `grade` (each string or null), `priceType` (`wholesale` or `retail`), `observedDate`, `originalPrice`, `originalUnit` (`kg` or `quintal`), `unit: "kg"`, `minPrice`, `modalPrice`, `maxPrice`, `source` (`apmc` or `seed_reference`), `sourceNote`, `verificationStatus: "reference"` and `isSyntheticDemo: false`. |
+| VendorProfile | `id`, localized `displayName`, `role` (`farmer` or `vendor`), `marketId`, `isDemoContact: true`, placeholder-only `whatsappNumber` string, `deliveryModes` (array of `pickup` or `local_delivery`), `offerings` (Offering array) and `updatedAt` (ISO 8601 timestamp with offset). Never route messages to a placeholder. |
+| Offering | `commodityId`, `unit: "kg"`, `askingPrice`, `minQty`, `availabilityStatus` (`available`, `low` or `out_of_stock`) and `availableQty`. Require zero available quantity for `out_of_stock`. |
+| TrendSeries | `marketId`, `commodityId` and `points` (30 daily TrendPoint records in chronological order). |
+| TrendPoint | `observedDate`, `wholesaleModal` and `retailModal`. Each point inherits the file's currency, unit and synthetic status. Badge chart history as demo data and exclude it from reference comparisons and community baselines. |
+
+Require finite, nonnegative prices with `minPrice <= modalPrice <= maxPrice`. Each reference row repeats a single normalized quote across those three fields. The seed already stores these prices in ₹/kg. Use `originalPrice` and `originalUnit` for provenance and avoid converting the normalized fields again.
+
 ## Acceptance Criteria
 
 ### F1 — Homepage, KPIs & Rate Comparison
@@ -54,6 +98,7 @@ Plan Zod-validated schemas in `src/lib/schemas.ts`. Validate seed data, stored r
 - Show available commodity count, comparable pair count, mean markup and latest observation date for the filtered selection. Count each eligible pair once and show the sample size. An empty selection shows an explicit empty state.
 - Each card shows wholesale and retail prices with units, individual dates, sources and demo badges. Compare matching market, commodity, variety/grade, date and normalized unit only.
 - Compute `100 × (retail − wholesale) / wholesale` on comparable pairs. ₹20/kg wholesale and ₹30/kg retail yield +50%. Retain valid negative markup. Exclude unavailable comparisons from the mean.
+- The initial seed has **zero comparable pairs**. Retail rates cover Itwara on 2026-12-28 and wholesale rates cover Hadgaon (Tamsa) on 2026-12-22. Show the available side with its date and source, show `N/A` for the missing side, markup and mean markup, and report a pair count of 0. Explain that matching rates are unavailable. Use separate synthetic test fixtures for valid comparisons without mixing chart history into reference rates.
 
 ### F2 — Basket Calculator & 7/30-day Trends
 
