@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "isSyntheticDemo": true,
+  "disclaimer": "Fictional profiles. Never call or message placeholder numbers. Use recipient-free WhatsApp slips.",
+  "vendors": [
+    {
+      "id": "demo-farmer-1",
+      "displayName": {
+        "en": "Demo Onion Farm",
+        "hi": "डेमो प्याज खेत",
+        "mr": "डेमो कांदा शेती"
+      },
+      "role": "farmer",
+      "marketId": "apmc-hadgaon-tamsa",
+      "isDemoContact": true,
+      "whatsappNumber": "919000000001",
+      "deliveryModes": [
+        "pickup"
+      ],
+      "offerings": [
+        {
+          "commodityId": "onion",
+          "unit": "kg",
+          "askingPrice": 36,
+          "minQty": 1,
+          "availabilityStatus": "available",
+          "availableQty": 40
+        }
+      ],
+      "updatedAt": "2026-12-28T11:00:00+05:30"
+    },
+    {
+      "id": "demo-vendor-2",
+      "displayName": {
+        "en": "Demo Potato Stall",
+        "hi": "डेमो आलू दुकान",
+        "mr": "डेमो बटाटा दुकान"
+      },
+      "role": "vendor",
+      "marketId": "itwara-bazar",
+      "isDemoContact": true,
+      "whatsappNumber": "919000000002",
+      "deliveryModes": [
+        "local_delivery"
+      ],
+      "offerings": [
+        {
+          "commodityId": "potato",
+          "unit": "kg",
+          "askingPrice": 26,
+          "minQty": 1,
+          "availabilityStatus": "low",
+          "availableQty": 3
+        }
+      ],
+      "updatedAt": "2026-12-28T12:00:00+05:30"
+    },
+    {
+      "id": "demo-vendor-3",
+      "displayName": {
+        "en": "Demo Tomato Stall",
+        "hi": "डेमो टमाटर दुकान",
+        "mr": "डेमो टोमॅटो दुकान"
+      },
+      "role": "vendor",
+      "marketId": "vazirabad",
+      "isDemoContact": true,
+      "whatsappNumber": "919000000003",
+      "deliveryModes": [
+        "pickup"
+      ],
+      "offerings": [
+        {
+          "commodityId": "tomato",
+          "unit": "kg",
+          "askingPrice": 44,
+          "minQty": 1,
+          "availabilityStatus": "out_of_stock",
+          "availableQty": 0
+        }
+      ],
+      "updatedAt": "2026-12-28T13:00:00+05:30"
+    }
+  ]
+}

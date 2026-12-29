@@ -1,0 +1,366 @@
+{
+  "schemaVersion": 1,
+  "currency": "INR",
+  "disclaimer": "User-supplied dated references for demonstration, not verified live rates. Each single quote fills min, modal and max. Different markets and dates preclude markup comparisons.",
+  "commodities": [
+    {
+      "id": "onion",
+      "name": {
+        "en": "Onion",
+        "hi": "प्याज",
+        "mr": "कांदा"
+      },
+      "category": "vegetable",
+      "unit": "kg",
+      "searchAliases": [
+        "pyaz",
+        "pyaaz",
+        "kanda"
+      ]
+    },
+    {
+      "id": "potato",
+      "name": {
+        "en": "Potato",
+        "hi": "आलू",
+        "mr": "बटाटा"
+      },
+      "category": "vegetable",
+      "unit": "kg",
+      "searchAliases": [
+        "aloo",
+        "alu",
+        "batata"
+      ]
+    },
+    {
+      "id": "tomato",
+      "name": {
+        "en": "Tomato",
+        "hi": "टमाटर",
+        "mr": "टोमॅटो"
+      },
+      "category": "vegetable",
+      "unit": "kg",
+      "searchAliases": [
+        "tamatar",
+        "tomato"
+      ]
+    },
+    {
+      "id": "cabbage",
+      "name": {
+        "en": "Cabbage",
+        "hi": "पत्तागोभी",
+        "mr": "कोबी"
+      },
+      "category": "vegetable",
+      "unit": "kg",
+      "searchAliases": [
+        "kobi",
+        "patta gobhi",
+        "pattagobhi"
+      ]
+    },
+    {
+      "id": "cauliflower",
+      "name": {
+        "en": "Cauliflower",
+        "hi": "फूलगोभी",
+        "mr": "फ्लॉवर"
+      },
+      "category": "vegetable",
+      "unit": "kg",
+      "searchAliases": [
+        "phoolgobhi",
+        "phoolkobi",
+        "flower"
+      ]
+    },
+    {
+      "id": "brinjal",
+      "name": {
+        "en": "Brinjal",
+        "hi": "बैंगन",
+        "mr": "वांगे"
+      },
+      "category": "vegetable",
+      "unit": "kg",
+      "searchAliases": [
+        "baingan",
+        "vangi",
+        "vange",
+        "eggplant"
+      ]
+    },
+    {
+      "id": "bhindi",
+      "name": {
+        "en": "Bhindi",
+        "hi": "भिंडी",
+        "mr": "भेंडी"
+      },
+      "category": "vegetable",
+      "unit": "kg",
+      "searchAliases": [
+        "bhendi",
+        "bhindi",
+        "okra"
+      ]
+    }
+  ],
+  "rates": [
+    {
+      "marketId": "itwara-bazar",
+      "commodityId": "onion",
+      "variety": null,
+      "grade": null,
+      "priceType": "retail",
+      "observedDate": "2026-12-28",
+      "originalPrice": 85,
+      "originalUnit": "kg",
+      "unit": "kg",
+      "minPrice": 85,
+      "modalPrice": 85,
+      "maxPrice": 85,
+      "verificationStatus": "reference",
+      "isSyntheticDemo": false,
+      "source": "seed_reference",
+      "sourceNote": "rozkabhav.com, Nanded retail reference, 2026-12-28. Itwara is the seed mapping for this city-level price."
+    },
+    {
+      "marketId": "itwara-bazar",
+      "commodityId": "potato",
+      "variety": null,
+      "grade": null,
+      "priceType": "retail",
+      "observedDate": "2026-12-28",
+      "originalPrice": 25,
+      "originalUnit": "kg",
+      "unit": "kg",
+      "minPrice": 25,
+      "modalPrice": 25,
+      "maxPrice": 25,
+      "verificationStatus": "reference",
+      "isSyntheticDemo": false,
+      "source": "seed_reference",
+      "sourceNote": "rozkabhav.com, Nanded retail reference, 2026-12-28. Itwara is the seed mapping for this city-level price."
+    },
+    {
+      "marketId": "itwara-bazar",
+      "commodityId": "tomato",
+      "variety": null,
+      "grade": null,
+      "priceType": "retail",
+      "observedDate": "2026-12-28",
+      "originalPrice": 45,
+      "originalUnit": "kg",
+      "unit": "kg",
+      "minPrice": 45,
+      "modalPrice": 45,
+      "maxPrice": 45,
+      "verificationStatus": "reference",
+      "isSyntheticDemo": false,
+      "source": "seed_reference",
+      "sourceNote": "rozkabhav.com, Nanded retail reference, 2026-12-28. Itwara is the seed mapping for this city-level price."
+    },
+    {
+      "marketId": "itwara-bazar",
+      "commodityId": "cabbage",
+      "variety": null,
+      "grade": null,
+      "priceType": "retail",
+      "observedDate": "2026-12-28",
+      "originalPrice": 31,
+      "originalUnit": "kg",
+      "unit": "kg",
+      "minPrice": 31,
+      "modalPrice": 31,
+      "maxPrice": 31,
+      "verificationStatus": "reference",
+      "isSyntheticDemo": false,
+      "source": "seed_reference",
+      "sourceNote": "rozkabhav.com, Nanded retail reference, 2026-12-28. Itwara is the seed mapping for this city-level price."
+    },
+    {
+      "marketId": "itwara-bazar",
+      "commodityId": "cauliflower",
+      "variety": null,
+      "grade": null,
+      "priceType": "retail",
+      "observedDate": "2026-12-28",
+      "originalPrice": 50,
+      "originalUnit": "kg",
+      "unit": "kg",
+      "minPrice": 50,
+      "modalPrice": 50,
+      "maxPrice": 50,
+      "verificationStatus": "reference",
+      "isSyntheticDemo": false,
+      "source": "seed_reference",
+      "sourceNote": "rozkabhav.com, Nanded retail reference, 2026-12-28. Itwara is the seed mapping for this city-level price."
+    },
+    {
+      "marketId": "itwara-bazar",
+      "commodityId": "brinjal",
+      "variety": null,
+      "grade": null,
+      "priceType": "retail",
+      "observedDate": "2026-12-28",
+      "originalPrice": 50,
+      "originalUnit": "kg",
+      "unit": "kg",
+      "minPrice": 50,
+      "modalPrice": 50,
+      "maxPrice": 50,
+      "verificationStatus": "reference",
+      "isSyntheticDemo": false,
+      "source": "seed_reference",
+      "sourceNote": "rozkabhav.com, Nanded retail reference, 2026-12-28. Itwara is the seed mapping for this city-level price."
+    },
+    {
+      "marketId": "itwara-bazar",
+      "commodityId": "bhindi",
+      "variety": null,
+      "grade": null,
+      "priceType": "retail",
+      "observedDate": "2026-12-28",
+      "originalPrice": 110,
+      "originalUnit": "kg",
+      "unit": "kg",
+      "minPrice": 110,
+      "modalPrice": 110,
+      "maxPrice": 110,
+      "verificationStatus": "reference",
+      "isSyntheticDemo": false,
+      "source": "seed_reference",
+      "sourceNote": "rozkabhav.com, Nanded retail reference, 2026-12-28. Itwara is the seed mapping for this city-level price."
+    },
+    {
+      "marketId": "apmc-hadgaon-tamsa",
+      "commodityId": "onion",
+      "variety": null,
+      "grade": null,
+      "priceType": "wholesale",
+      "observedDate": "2026-12-22",
+      "originalPrice": 3114,
+      "originalUnit": "quintal",
+      "unit": "kg",
+      "minPrice": 31.14,
+      "modalPrice": 31.14,
+      "maxPrice": 31.14,
+      "verificationStatus": "reference",
+      "isSyntheticDemo": false,
+      "source": "apmc",
+      "sourceNote": "krashimitra.com, Agmarknet-based Hadgaon Tamsa wholesale reference, 2026-12-22. ₹3,114/quintal ÷ 100 = ₹31.14/kg."
+    },
+    {
+      "marketId": "apmc-hadgaon-tamsa",
+      "commodityId": "potato",
+      "variety": null,
+      "grade": null,
+      "priceType": "wholesale",
+      "observedDate": "2026-12-22",
+      "originalPrice": 2147,
+      "originalUnit": "quintal",
+      "unit": "kg",
+      "minPrice": 21.47,
+      "modalPrice": 21.47,
+      "maxPrice": 21.47,
+      "verificationStatus": "reference",
+      "isSyntheticDemo": false,
+      "source": "apmc",
+      "sourceNote": "krashimitra.com, Agmarknet-based Hadgaon Tamsa wholesale reference, 2026-12-22. ₹2,147/quintal ÷ 100 = ₹21.47/kg."
+    },
+    {
+      "marketId": "apmc-hadgaon-tamsa",
+      "commodityId": "tomato",
+      "variety": null,
+      "grade": null,
+      "priceType": "wholesale",
+      "observedDate": "2026-12-22",
+      "originalPrice": 1871,
+      "originalUnit": "quintal",
+      "unit": "kg",
+      "minPrice": 18.71,
+      "modalPrice": 18.71,
+      "maxPrice": 18.71,
+      "verificationStatus": "reference",
+      "isSyntheticDemo": false,
+      "source": "apmc",
+      "sourceNote": "krashimitra.com, Agmarknet-based Hadgaon Tamsa wholesale reference, 2026-12-22. ₹1,871/quintal ÷ 100 = ₹18.71/kg."
+    },
+    {
+      "marketId": "apmc-hadgaon-tamsa",
+      "commodityId": "cabbage",
+      "variety": null,
+      "grade": null,
+      "priceType": "wholesale",
+      "observedDate": "2026-12-22",
+      "originalPrice": 1928,
+      "originalUnit": "quintal",
+      "unit": "kg",
+      "minPrice": 19.28,
+      "modalPrice": 19.28,
+      "maxPrice": 19.28,
+      "verificationStatus": "reference",
+      "isSyntheticDemo": false,
+      "source": "apmc",
+      "sourceNote": "krashimitra.com, Agmarknet-based Hadgaon Tamsa wholesale reference, 2026-12-22. ₹1,928/quintal ÷ 100 = ₹19.28/kg."
+    },
+    {
+      "marketId": "apmc-hadgaon-tamsa",
+      "commodityId": "cauliflower",
+      "variety": null,
+      "grade": null,
+      "priceType": "wholesale",
+      "observedDate": "2026-12-22",
+      "originalPrice": 2568,
+      "originalUnit": "quintal",
+      "unit": "kg",
+      "minPrice": 25.68,
+      "modalPrice": 25.68,
+      "maxPrice": 25.68,
+      "verificationStatus": "reference",
+      "isSyntheticDemo": false,
+      "source": "apmc",
+      "sourceNote": "krashimitra.com, Agmarknet-based Hadgaon Tamsa wholesale reference, 2026-12-22. ₹2,568/quintal ÷ 100 = ₹25.68/kg."
+    },
+    {
+      "marketId": "apmc-hadgaon-tamsa",
+      "commodityId": "brinjal",
+      "variety": null,
+      "grade": null,
+      "priceType": "wholesale",
+      "observedDate": "2026-12-22",
+      "originalPrice": 2926,
+      "originalUnit": "quintal",
+      "unit": "kg",
+      "minPrice": 29.26,
+      "modalPrice": 29.26,
+      "maxPrice": 29.26,
+      "verificationStatus": "reference",
+      "isSyntheticDemo": false,
+      "source": "apmc",
+      "sourceNote": "krashimitra.com, Agmarknet-based Hadgaon Tamsa wholesale reference, 2026-12-22. ₹2,926/quintal ÷ 100 = ₹29.26/kg."
+    },
+    {
+      "marketId": "apmc-hadgaon-tamsa",
+      "commodityId": "bhindi",
+      "variety": null,
+      "grade": null,
+      "priceType": "wholesale",
+      "observedDate": "2026-12-22",
+      "originalPrice": 3537,
+      "originalUnit": "quintal",
+      "unit": "kg",
+      "minPrice": 35.37,
+      "modalPrice": 35.37,
+      "maxPrice": 35.37,
+      "verificationStatus": "reference",
+      "isSyntheticDemo": false,
+      "source": "apmc",
+      "sourceNote": "krashimitra.com, Agmarknet-based Hadgaon Tamsa wholesale reference, 2026-12-22. ₹3,537/quintal ÷ 100 = ₹35.37/kg."
+    }
+  ]
+}

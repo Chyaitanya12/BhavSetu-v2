@@ -1,0 +1,444 @@
+{
+  "schemaVersion": 1,
+  "region": "Nanded District, Maharashtra, India",
+  "lastReviewed": "2026-12-29",
+  "markets": [
+    {
+      "id": "apmc-nanded",
+      "name": {
+        "en": "APMC Nanded",
+        "hi": "एपीएमसी नांदेड़",
+        "mr": "एपीएमसी नांदेड"
+      },
+      "searchAliases": [
+        "APMC Nanded",
+        "एपीएमसी नांदेड़",
+        "एपीएमसी नांदेड"
+      ],
+      "tier": "main_mandi",
+      "taluka": "Nanded",
+      "hasWholesaleAuction": true,
+      "weeklyBazarDays": [],
+      "weeklyBazarStatus": "daily",
+      "notes": "Daily is a seed assumption. Confirm opening and auction times locally."
+    },
+    {
+      "id": "itwara-bazar",
+      "name": {
+        "en": "Itwara Vegetable Market",
+        "hi": "इतवारा सब्ज़ी मंडी",
+        "mr": "इतवारा भाजी बाजार"
+      },
+      "searchAliases": [
+        "Itwara Vegetable Market",
+        "इतवारा सब्ज़ी मंडी",
+        "इतवारा भाजी बाजार"
+      ],
+      "tier": "main_mandi",
+      "taluka": "Nanded",
+      "hasWholesaleAuction": true,
+      "weeklyBazarDays": [],
+      "weeklyBazarStatus": "daily",
+      "notes": "Daily is a seed assumption. Confirm opening and auction times locally."
+    },
+    {
+      "id": "vazirabad",
+      "name": {
+        "en": "Vazirabad",
+        "hi": "वज़ीराबाद",
+        "mr": "वजिराबाद"
+      },
+      "searchAliases": [
+        "Vazirabad",
+        "वज़ीराबाद",
+        "वजिराबाद"
+      ],
+      "tier": "city_local",
+      "taluka": "Nanded",
+      "hasWholesaleAuction": false,
+      "weeklyBazarDays": [],
+      "weeklyBazarStatus": "unverified",
+      "notes": "Weekly bazar days await local confirmation."
+    },
+    {
+      "id": "new-mondha",
+      "name": {
+        "en": "New Mondha",
+        "hi": "नया मोंढा",
+        "mr": "नवा मोंढा"
+      },
+      "searchAliases": [
+        "New Mondha",
+        "नया मोंढा",
+        "नवा मोंढा"
+      ],
+      "tier": "city_local",
+      "taluka": "Nanded",
+      "hasWholesaleAuction": false,
+      "weeklyBazarDays": [],
+      "weeklyBazarStatus": "unverified",
+      "notes": "Weekly bazar days await local confirmation."
+    },
+    {
+      "id": "taroda-budruk",
+      "name": {
+        "en": "Taroda Budruk",
+        "hi": "तरोड़ा बुद्रुक",
+        "mr": "तरोडा बुद्रुक"
+      },
+      "searchAliases": [
+        "Taroda Budruk",
+        "तरोड़ा बुद्रुक",
+        "तरोडा बुद्रुक"
+      ],
+      "tier": "city_local",
+      "taluka": "Nanded",
+      "hasWholesaleAuction": false,
+      "weeklyBazarDays": [],
+      "weeklyBazarStatus": "unverified",
+      "notes": "Weekly bazar days await local confirmation."
+    },
+    {
+      "id": "anand-nagar-chowk",
+      "name": {
+        "en": "Anand Nagar Chowk",
+        "hi": "आनंद नगर चौक",
+        "mr": "आनंद नगर चौक"
+      },
+      "searchAliases": [
+        "Anand Nagar Chowk",
+        "आनंद नगर चौक",
+        "आनंद नगर चौक"
+      ],
+      "tier": "city_local",
+      "taluka": "Nanded",
+      "hasWholesaleAuction": false,
+      "weeklyBazarDays": [],
+      "weeklyBazarStatus": "unverified",
+      "notes": "Weekly bazar days await local confirmation."
+    },
+    {
+      "id": "deglour-naka",
+      "name": {
+        "en": "Deglour Naka",
+        "hi": "देगलूर नाका",
+        "mr": "देगलूर नाका"
+      },
+      "searchAliases": [
+        "Deglour Naka",
+        "देगलूर नाका",
+        "देगलूर नाका"
+      ],
+      "tier": "city_local",
+      "taluka": "Nanded",
+      "hasWholesaleAuction": false,
+      "weeklyBazarDays": [],
+      "weeklyBazarStatus": "unverified",
+      "notes": "Weekly bazar days await local confirmation."
+    },
+    {
+      "id": "cidco",
+      "name": {
+        "en": "CIDCO",
+        "hi": "सिडको",
+        "mr": "सिडको"
+      },
+      "searchAliases": [
+        "CIDCO",
+        "सिडको",
+        "सिडको"
+      ],
+      "tier": "city_local",
+      "taluka": "Nanded",
+      "hasWholesaleAuction": false,
+      "weeklyBazarDays": [],
+      "weeklyBazarStatus": "unverified",
+      "notes": "Weekly bazar days await local confirmation."
+    },
+    {
+      "id": "apmc-mudkhed",
+      "name": {
+        "en": "Mudkhed",
+        "hi": "मुदखेड़",
+        "mr": "मुदखेड"
+      },
+      "searchAliases": [
+        "Mudkhed",
+        "मुदखेड़",
+        "मुदखेड"
+      ],
+      "tier": "taluka_apmc",
+      "taluka": "Mudkhed",
+      "hasWholesaleAuction": true,
+      "weeklyBazarDays": [],
+      "weeklyBazarStatus": "unverified",
+      "notes": "Weekly bazar days await local confirmation."
+    },
+    {
+      "id": "apmc-hadgaon-tamsa",
+      "name": {
+        "en": "Hadgaon (Tamsa)",
+        "hi": "हदगांव (तामसा)",
+        "mr": "हदगाव (तामसा)"
+      },
+      "searchAliases": [
+        "Hadgaon (Tamsa)",
+        "हदगांव (तामसा)",
+        "हदगाव (तामसा)"
+      ],
+      "tier": "taluka_apmc",
+      "taluka": "Hadgaon",
+      "hasWholesaleAuction": true,
+      "weeklyBazarDays": [],
+      "weeklyBazarStatus": "unverified",
+      "notes": "Weekly bazar days await local confirmation."
+    },
+    {
+      "id": "apmc-naigaon",
+      "name": {
+        "en": "Naigaon",
+        "hi": "नायगांव",
+        "mr": "नायगाव"
+      },
+      "searchAliases": [
+        "Naigaon",
+        "नायगांव",
+        "नायगाव"
+      ],
+      "tier": "taluka_apmc",
+      "taluka": "Naigaon",
+      "hasWholesaleAuction": true,
+      "weeklyBazarDays": [],
+      "weeklyBazarStatus": "unverified",
+      "notes": "Weekly bazar days await local confirmation."
+    },
+    {
+      "id": "apmc-bhokar",
+      "name": {
+        "en": "Bhokar",
+        "hi": "भोकर",
+        "mr": "भोकर"
+      },
+      "searchAliases": [
+        "Bhokar",
+        "भोकर",
+        "भोकर"
+      ],
+      "tier": "taluka_apmc",
+      "taluka": "Bhokar",
+      "hasWholesaleAuction": true,
+      "weeklyBazarDays": [],
+      "weeklyBazarStatus": "unverified",
+      "notes": "Weekly bazar days await local confirmation."
+    },
+    {
+      "id": "apmc-mukhed",
+      "name": {
+        "en": "Mukhed",
+        "hi": "मुखेड़",
+        "mr": "मुखेड"
+      },
+      "searchAliases": [
+        "Mukhed",
+        "मुखेड़",
+        "मुखेड"
+      ],
+      "tier": "taluka_apmc",
+      "taluka": "Mukhed",
+      "hasWholesaleAuction": true,
+      "weeklyBazarDays": [],
+      "weeklyBazarStatus": "unverified",
+      "notes": "Weekly bazar days await local confirmation."
+    },
+    {
+      "id": "apmc-kinwat",
+      "name": {
+        "en": "Kinwat",
+        "hi": "किनवट",
+        "mr": "किनवट"
+      },
+      "searchAliases": [
+        "Kinwat",
+        "किनवट",
+        "किनवट"
+      ],
+      "tier": "taluka_apmc",
+      "taluka": "Kinwat",
+      "hasWholesaleAuction": true,
+      "weeklyBazarDays": [],
+      "weeklyBazarStatus": "unverified",
+      "notes": "Weekly bazar days await local confirmation."
+    },
+    {
+      "id": "apmc-dharmabad",
+      "name": {
+        "en": "Dharmabad",
+        "hi": "धर्माबाद",
+        "mr": "धर्माबाद"
+      },
+      "searchAliases": [
+        "Dharmabad",
+        "धर्माबाद",
+        "धर्माबाद"
+      ],
+      "tier": "taluka_apmc",
+      "taluka": "Dharmabad",
+      "hasWholesaleAuction": true,
+      "weeklyBazarDays": [],
+      "weeklyBazarStatus": "unverified",
+      "notes": "Weekly bazar days await local confirmation."
+    },
+    {
+      "id": "apmc-loha",
+      "name": {
+        "en": "Loha",
+        "hi": "लोहा",
+        "mr": "लोहा"
+      },
+      "searchAliases": [
+        "Loha",
+        "लोहा",
+        "लोहा"
+      ],
+      "tier": "taluka_apmc",
+      "taluka": "Loha",
+      "hasWholesaleAuction": true,
+      "weeklyBazarDays": [],
+      "weeklyBazarStatus": "unverified",
+      "notes": "Weekly bazar days await local confirmation."
+    },
+    {
+      "id": "apmc-kandhar",
+      "name": {
+        "en": "Kandhar",
+        "hi": "कंधार",
+        "mr": "कंधार"
+      },
+      "searchAliases": [
+        "Kandhar",
+        "कंधार",
+        "कंधार"
+      ],
+      "tier": "taluka_apmc",
+      "taluka": "Kandhar",
+      "hasWholesaleAuction": true,
+      "weeklyBazarDays": [],
+      "weeklyBazarStatus": "unverified",
+      "notes": "Weekly bazar days await local confirmation."
+    },
+    {
+      "id": "apmc-biloli",
+      "name": {
+        "en": "Biloli",
+        "hi": "बिलोली",
+        "mr": "बिलोली"
+      },
+      "searchAliases": [
+        "Biloli",
+        "बिलोली",
+        "बिलोली"
+      ],
+      "tier": "taluka_apmc",
+      "taluka": "Biloli",
+      "hasWholesaleAuction": true,
+      "weeklyBazarDays": [],
+      "weeklyBazarStatus": "unverified",
+      "notes": "Weekly bazar days await local confirmation."
+    },
+    {
+      "id": "apmc-deglur",
+      "name": {
+        "en": "Deglur",
+        "hi": "देगलूर",
+        "mr": "देगलूर"
+      },
+      "searchAliases": [
+        "Deglur",
+        "देगलूर",
+        "देगलूर"
+      ],
+      "tier": "taluka_apmc",
+      "taluka": "Deglur",
+      "hasWholesaleAuction": true,
+      "weeklyBazarDays": [],
+      "weeklyBazarStatus": "unverified",
+      "notes": "Weekly bazar days await local confirmation."
+    },
+    {
+      "id": "apmc-himayatnagar",
+      "name": {
+        "en": "Himayatnagar",
+        "hi": "हिमायतनगर",
+        "mr": "हिमायतनगर"
+      },
+      "searchAliases": [
+        "Himayatnagar",
+        "हिमायतनगर",
+        "हिमायतनगर"
+      ],
+      "tier": "taluka_apmc",
+      "taluka": "Himayatnagar",
+      "hasWholesaleAuction": true,
+      "weeklyBazarDays": [],
+      "weeklyBazarStatus": "unverified",
+      "notes": "Weekly bazar days await local confirmation."
+    },
+    {
+      "id": "apmc-mahur",
+      "name": {
+        "en": "Mahur",
+        "hi": "माहूर",
+        "mr": "माहूर"
+      },
+      "searchAliases": [
+        "Mahur",
+        "माहूर",
+        "माहूर"
+      ],
+      "tier": "taluka_apmc",
+      "taluka": "Mahur",
+      "hasWholesaleAuction": true,
+      "weeklyBazarDays": [],
+      "weeklyBazarStatus": "unverified",
+      "notes": "Weekly bazar days await local confirmation."
+    },
+    {
+      "id": "apmc-umri",
+      "name": {
+        "en": "Umri",
+        "hi": "उमरी",
+        "mr": "उमरी"
+      },
+      "searchAliases": [
+        "Umri",
+        "उमरी",
+        "उमरी"
+      ],
+      "tier": "taluka_apmc",
+      "taluka": "Umri",
+      "hasWholesaleAuction": true,
+      "weeklyBazarDays": [],
+      "weeklyBazarStatus": "unverified",
+      "notes": "Weekly bazar days await local confirmation."
+    },
+    {
+      "id": "apmc-ardhapur",
+      "name": {
+        "en": "Ardhapur",
+        "hi": "अर्धापुर",
+        "mr": "अर्धापूर"
+      },
+      "searchAliases": [
+        "Ardhapur",
+        "अर्धापुर",
+        "अर्धापूर"
+      ],
+      "tier": "taluka_apmc",
+      "taluka": "Ardhapur",
+      "hasWholesaleAuction": true,
+      "weeklyBazarDays": [],
+      "weeklyBazarStatus": "unverified",
+      "notes": "Weekly bazar days await local confirmation."
+    }
+  ]
+}
