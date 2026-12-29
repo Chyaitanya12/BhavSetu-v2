@@ -1,0 +1,478 @@
+{
+  "schemaVersion": 1,
+  "isSyntheticDemo": true,
+  "verificationStatus": "synthetic_demo",
+  "currency": "INR",
+  "unit": "kg",
+  "disclaimer": "All historical points are synthetic demo data for chart previews. They are not observed prices, verified market history or baselines for community reports.",
+  "series": [
+    {
+      "commodityId": "onion",
+      "marketId": "apmc-nanded",
+      "points": [
+        {
+          "observedDate": "2026-11-29",
+          "wholesaleModal": 31.08,
+          "retailModal": 71.71
+        },
+        {
+          "observedDate": "2026-11-30",
+          "wholesaleModal": 31.79,
+          "retailModal": 70.68
+        },
+        {
+          "observedDate": "2026-12-01",
+          "wholesaleModal": 31.47,
+          "retailModal": 70.19
+        },
+        {
+          "observedDate": "2026-12-02",
+          "wholesaleModal": 31.98,
+          "retailModal": 68.28
+        },
+        {
+          "observedDate": "2026-12-03",
+          "wholesaleModal": 32.26,
+          "retailModal": 69.57
+        },
+        {
+          "observedDate": "2026-12-04",
+          "wholesaleModal": 31.97,
+          "retailModal": 70.18
+        },
+        {
+          "observedDate": "2026-12-05",
+          "wholesaleModal": 32.86,
+          "retailModal": 71.19
+        },
+        {
+          "observedDate": "2026-12-06",
+          "wholesaleModal": 33.82,
+          "retailModal": 72.43
+        },
+        {
+          "observedDate": "2026-12-07",
+          "wholesaleModal": 34.46,
+          "retailModal": 73.42
+        },
+        {
+          "observedDate": "2026-12-08",
+          "wholesaleModal": 33.99,
+          "retailModal": 75.62
+        },
+        {
+          "observedDate": "2026-12-09",
+          "wholesaleModal": 33.17,
+          "retailModal": 75.24
+        },
+        {
+          "observedDate": "2026-12-10",
+          "wholesaleModal": 32.45,
+          "retailModal": 74.68
+        },
+        {
+          "observedDate": "2026-12-11",
+          "wholesaleModal": 32.72,
+          "retailModal": 74.43
+        },
+        {
+          "observedDate": "2026-12-12",
+          "wholesaleModal": 32.64,
+          "retailModal": 72.24
+        },
+        {
+          "observedDate": "2026-12-13",
+          "wholesaleModal": 31.97,
+          "retailModal": 71.19
+        },
+        {
+          "observedDate": "2026-12-14",
+          "wholesaleModal": 31.23,
+          "retailModal": 70.73
+        },
+        {
+          "observedDate": "2026-12-15",
+          "wholesaleModal": 32.12,
+          "retailModal": 72.6
+        },
+        {
+          "observedDate": "2026-12-16",
+          "wholesaleModal": 31.15,
+          "retailModal": 73.37
+        },
+        {
+          "observedDate": "2026-12-17",
+          "wholesaleModal": 31.49,
+          "retailModal": 75.02
+        },
+        {
+          "observedDate": "2026-12-18",
+          "wholesaleModal": 30.85,
+          "retailModal": 74.08
+        },
+        {
+          "observedDate": "2026-12-19",
+          "wholesaleModal": 30.22,
+          "retailModal": 76.5
+        },
+        {
+          "observedDate": "2026-12-20",
+          "wholesaleModal": 30.8,
+          "retailModal": 76.06
+        },
+        {
+          "observedDate": "2026-12-21",
+          "wholesaleModal": 30.49,
+          "retailModal": 75.84
+        },
+        {
+          "observedDate": "2026-12-22",
+          "wholesaleModal": 31.5,
+          "retailModal": 77.34
+        },
+        {
+          "observedDate": "2026-12-23",
+          "wholesaleModal": 32.12,
+          "retailModal": 77.31
+        },
+        {
+          "observedDate": "2026-12-24",
+          "wholesaleModal": 32.29,
+          "retailModal": 79.71
+        },
+        {
+          "observedDate": "2026-12-25",
+          "wholesaleModal": 31.45,
+          "retailModal": 81.87
+        },
+        {
+          "observedDate": "2026-12-26",
+          "wholesaleModal": 30.95,
+          "retailModal": 80.96
+        },
+        {
+          "observedDate": "2026-12-27",
+          "wholesaleModal": 31.44,
+          "retailModal": 82.42
+        },
+        {
+          "observedDate": "2026-12-28",
+          "wholesaleModal": 31.14,
+          "retailModal": 85
+        }
+      ]
+    },
+    {
+      "commodityId": "potato",
+      "marketId": "apmc-nanded",
+      "points": [
+        {
+          "observedDate": "2026-11-29",
+          "wholesaleModal": 22.87,
+          "retailModal": 25.31
+        },
+        {
+          "observedDate": "2026-11-30",
+          "wholesaleModal": 23.19,
+          "retailModal": 25.09
+        },
+        {
+          "observedDate": "2026-12-01",
+          "wholesaleModal": 22.56,
+          "retailModal": 24.51
+        },
+        {
+          "observedDate": "2026-12-02",
+          "wholesaleModal": 22.56,
+          "retailModal": 25.02
+        },
+        {
+          "observedDate": "2026-12-03",
+          "wholesaleModal": 21.99,
+          "retailModal": 25.41
+        },
+        {
+          "observedDate": "2026-12-04",
+          "wholesaleModal": 22.06,
+          "retailModal": 24.69
+        },
+        {
+          "observedDate": "2026-12-05",
+          "wholesaleModal": 22.66,
+          "retailModal": 24.79
+        },
+        {
+          "observedDate": "2026-12-06",
+          "wholesaleModal": 23.03,
+          "retailModal": 24.57
+        },
+        {
+          "observedDate": "2026-12-07",
+          "wholesaleModal": 22.75,
+          "retailModal": 24.51
+        },
+        {
+          "observedDate": "2026-12-08",
+          "wholesaleModal": 23.53,
+          "retailModal": 24.17
+        },
+        {
+          "observedDate": "2026-12-09",
+          "wholesaleModal": 22.8,
+          "retailModal": 23.62
+        },
+        {
+          "observedDate": "2026-12-10",
+          "wholesaleModal": 22.05,
+          "retailModal": 23.58
+        },
+        {
+          "observedDate": "2026-12-11",
+          "wholesaleModal": 22.73,
+          "retailModal": 23.76
+        },
+        {
+          "observedDate": "2026-12-12",
+          "wholesaleModal": 22.28,
+          "retailModal": 23.88
+        },
+        {
+          "observedDate": "2026-12-13",
+          "wholesaleModal": 22.89,
+          "retailModal": 23.69
+        },
+        {
+          "observedDate": "2026-12-14",
+          "wholesaleModal": 23.55,
+          "retailModal": 24.39
+        },
+        {
+          "observedDate": "2026-12-15",
+          "wholesaleModal": 22.78,
+          "retailModal": 24.38
+        },
+        {
+          "observedDate": "2026-12-16",
+          "wholesaleModal": 22.93,
+          "retailModal": 24.82
+        },
+        {
+          "observedDate": "2026-12-17",
+          "wholesaleModal": 22.8,
+          "retailModal": 24.21
+        },
+        {
+          "observedDate": "2026-12-18",
+          "wholesaleModal": 22.71,
+          "retailModal": 24.58
+        },
+        {
+          "observedDate": "2026-12-19",
+          "wholesaleModal": 23.08,
+          "retailModal": 24.99
+        },
+        {
+          "observedDate": "2026-12-20",
+          "wholesaleModal": 22.44,
+          "retailModal": 25.05
+        },
+        {
+          "observedDate": "2026-12-21",
+          "wholesaleModal": 22.21,
+          "retailModal": 25.22
+        },
+        {
+          "observedDate": "2026-12-22",
+          "wholesaleModal": 21.66,
+          "retailModal": 25.52
+        },
+        {
+          "observedDate": "2026-12-23",
+          "wholesaleModal": 22.09,
+          "retailModal": 24.82
+        },
+        {
+          "observedDate": "2026-12-24",
+          "wholesaleModal": 22.37,
+          "retailModal": 25.2
+        },
+        {
+          "observedDate": "2026-12-25",
+          "wholesaleModal": 22.79,
+          "retailModal": 25.97
+        },
+        {
+          "observedDate": "2026-12-26",
+          "wholesaleModal": 22.27,
+          "retailModal": 25.52
+        },
+        {
+          "observedDate": "2026-12-27",
+          "wholesaleModal": 22.18,
+          "retailModal": 25.22
+        },
+        {
+          "observedDate": "2026-12-28",
+          "wholesaleModal": 21.47,
+          "retailModal": 25
+        }
+      ]
+    },
+    {
+      "commodityId": "tomato",
+      "marketId": "apmc-nanded",
+      "points": [
+        {
+          "observedDate": "2026-11-29",
+          "wholesaleModal": 16.21,
+          "retailModal": 45.66
+        },
+        {
+          "observedDate": "2026-11-30",
+          "wholesaleModal": 16.67,
+          "retailModal": 45.86
+        },
+        {
+          "observedDate": "2026-12-01",
+          "wholesaleModal": 16.33,
+          "retailModal": 46.79
+        },
+        {
+          "observedDate": "2026-12-02",
+          "wholesaleModal": 16.36,
+          "retailModal": 45.95
+        },
+        {
+          "observedDate": "2026-12-03",
+          "wholesaleModal": 15.89,
+          "retailModal": 45.75
+        },
+        {
+          "observedDate": "2026-12-04",
+          "wholesaleModal": 16.2,
+          "retailModal": 46.85
+        },
+        {
+          "observedDate": "2026-12-05",
+          "wholesaleModal": 16.5,
+          "retailModal": 46.35
+        },
+        {
+          "observedDate": "2026-12-06",
+          "wholesaleModal": 16.1,
+          "retailModal": 47.66
+        },
+        {
+          "observedDate": "2026-12-07",
+          "wholesaleModal": 16.41,
+          "retailModal": 46.45
+        },
+        {
+          "observedDate": "2026-12-08",
+          "wholesaleModal": 16.9,
+          "retailModal": 46.06
+        },
+        {
+          "observedDate": "2026-12-09",
+          "wholesaleModal": 17.22,
+          "retailModal": 46.9
+        },
+        {
+          "observedDate": "2026-12-10",
+          "wholesaleModal": 17.41,
+          "retailModal": 46.64
+        },
+        {
+          "observedDate": "2026-12-11",
+          "wholesaleModal": 17.87,
+          "retailModal": 47.48
+        },
+        {
+          "observedDate": "2026-12-12",
+          "wholesaleModal": 17.94,
+          "retailModal": 47.42
+        },
+        {
+          "observedDate": "2026-12-13",
+          "wholesaleModal": 17.36,
+          "retailModal": 46.97
+        },
+        {
+          "observedDate": "2026-12-14",
+          "wholesaleModal": 17.72,
+          "retailModal": 47.55
+        },
+        {
+          "observedDate": "2026-12-15",
+          "wholesaleModal": 17.67,
+          "retailModal": 46.86
+        },
+        {
+          "observedDate": "2026-12-16",
+          "wholesaleModal": 17.76,
+          "retailModal": 47.74
+        },
+        {
+          "observedDate": "2026-12-17",
+          "wholesaleModal": 18.05,
+          "retailModal": 46.63
+        },
+        {
+          "observedDate": "2026-12-18",
+          "wholesaleModal": 18.08,
+          "retailModal": 46.48
+        },
+        {
+          "observedDate": "2026-12-19",
+          "wholesaleModal": 17.76,
+          "retailModal": 47.61
+        },
+        {
+          "observedDate": "2026-12-20",
+          "wholesaleModal": 18.3,
+          "retailModal": 46.83
+        },
+        {
+          "observedDate": "2026-12-21",
+          "wholesaleModal": 18.83,
+          "retailModal": 46.87
+        },
+        {
+          "observedDate": "2026-12-22",
+          "wholesaleModal": 18.36,
+          "retailModal": 45.57
+        },
+        {
+          "observedDate": "2026-12-23",
+          "wholesaleModal": 18.6,
+          "retailModal": 46.89
+        },
+        {
+          "observedDate": "2026-12-24",
+          "wholesaleModal": 18.13,
+          "retailModal": 45.92
+        },
+        {
+          "observedDate": "2026-12-25",
+          "wholesaleModal": 18.75,
+          "retailModal": 44.69
+        },
+        {
+          "observedDate": "2026-12-26",
+          "wholesaleModal": 19.4,
+          "retailModal": 45.2
+        },
+        {
+          "observedDate": "2026-12-27",
+          "wholesaleModal": 19.04,
+          "retailModal": 45.11
+        },
+        {
+          "observedDate": "2026-12-28",
+          "wholesaleModal": 18.71,
+          "retailModal": 45
+        }
+      ]
+    }
+  ]
+}
