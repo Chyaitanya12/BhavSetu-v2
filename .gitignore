@@ -1,0 +1,17 @@
+node_modules/
+dist/
+dist-ssr/
+.env
+.env.*
+!.env.example
+*.local
+*.log
+coverage/
+.DS_Store
+/docs/reference/
+
+# Keep repository data eligible for version control.
+*.csv
+*-export.json
+!/data/**/*.csv
+!/data/**/*-export.json
