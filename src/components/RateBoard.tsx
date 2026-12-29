@@ -1,14 +1,16 @@
 import { useRef, useState } from 'react'
-import { Info, Search, SearchX, Sprout, X } from 'lucide-react'
+import { ChartLine, Info, Search, SearchX, ShoppingBasket, Sprout, X } from 'lucide-react'
 import marketSeed from '../../data/markets.json'
 import rateSeed from '../../data/rates-seed.json'
 import { getLocalizedText } from '../i18n'
 import { useI18n } from '../i18n/useI18n'
 import { aggregatePricingKpis, buildComparisonRows, filterCommoditiesByQuery } from '../lib/pricing'
 import { MarketsSeedSchema, RatesSeedSchema } from '../lib/schemas'
+import { BasketCalculator } from './BasketCalculator'
 import { KpiSummary } from './KpiSummary'
 import { LanguageToggle } from './LanguageToggle'
 import { MarketDetails, MarketSelector } from './MarketSelector'
+import { PriceTrendChart } from './PriceTrendChart'
 import { RateComparisonCard } from './RateComparisonCard'
 
 const { markets } = MarketsSeedSchema.parse(marketSeed)
@@ -85,9 +87,9 @@ export function RateBoard({ referenceDate = nandedCalendar.format() }: { referen
   const [marketId, setMarketId] = useState('')
   const [query, setQuery] = useState('')
   const selected = marketsById.get(marketId)
+  const marketRows = buildComparisonRows(commodities, rates, referenceDate, selected?.id)
   const matches = filterCommoditiesByQuery(commodities, query)
-  const rows = buildComparisonRows(matches, rates, referenceDate, selected?.id)
-    .filter(row => row.retail || row.wholesale)
+  const rows = marketRows.filter(row => matches.includes(row.commodity) && (row.retail || row.wholesale))
   const kpis = aggregatePricingKpis(rows)
 
   return (
@@ -95,12 +97,24 @@ export function RateBoard({ referenceDate = nandedCalendar.format() }: { referen
       <BoardHeader />
       <main className="relative mx-auto -mt-10 max-w-7xl px-4 pb-12 sm:-mt-12 sm:px-6 lg:px-8">
         <KpiSummary kpis={kpis} />
-        <p className="mt-4 flex items-start gap-2 text-sm leading-5 text-stone-600">
-          <Info aria-hidden className="mt-0.5 size-4 shrink-0 text-emerald-800" />
-          {t('app.demoNotice')}
-        </p>
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-sm">
+          <p className="flex items-start gap-2 leading-5 text-stone-600">
+            <Info aria-hidden className="mt-0.5 size-4 shrink-0 text-emerald-800" />
+            {t('app.demoNotice')}
+          </p>
+          <div className="flex flex-wrap gap-x-5 font-semibold text-emerald-800">
+            <a href="#basket" className="flex min-h-11 items-center gap-2 rounded hover:underline focus-visible:outline-2 focus-visible:outline-offset-2">
+              <ShoppingBasket aria-hidden size={17} />
+              {t('nav.basket')}
+            </a>
+            <a href="#trends" className="flex min-h-11 items-center gap-2 rounded hover:underline focus-visible:outline-2 focus-visible:outline-offset-2">
+              <ChartLine aria-hidden size={17} />
+              {t('nav.trends')}
+            </a>
+          </div>
+        </div>
 
-        <div className="mt-6 grid gap-3 sm:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:grid-cols-[1fr_22rem_18rem] lg:items-center">
+        <div className="mt-3 grid gap-3 sm:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:grid-cols-[1fr_22rem_18rem] lg:items-center">
           <h2 className="flex items-center gap-3 text-2xl font-bold tracking-tight sm:col-span-2 lg:col-span-1">
             {t('rates.title')}
             <span aria-live="polite" className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-sm font-semibold text-emerald-900">
@@ -138,6 +152,10 @@ export function RateBoard({ referenceDate = nandedCalendar.format() }: { referen
             )}
           </div>
         )}
+        <div className="mt-8 grid items-start gap-5 lg:grid-cols-2">
+          <BasketCalculator rows={marketRows} marketName={selected ? getLocalizedText(selected.name, locale) : t('market.all')} />
+          <PriceTrendChart commodities={commodities} markets={marketsById} marketId={selected?.id} referenceDate={referenceDate} />
+        </div>
       </main>
     </div>
   )

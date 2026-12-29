@@ -95,6 +95,14 @@
     "dateMismatch": "Different dates"
   },
   "basket": {
+    "reset": "Reset basket",
+    "weight": "{{name}} quantity (kg)",
+    "increase": "Increase {{name}} quantity",
+    "decrease": "Decrease {{name}} quantity",
+    "savings": "Est. savings",
+    "difference": "Difference",
+    "missing": "Missing prices · Retail {{retail}} · Wholesale {{wholesale}}",
+    "comparisonNote": "Savings include only matching rates from the same market and date.",
     "title": "Household basket",
     "add": "Add {{name}} to basket",
     "remove": "Remove {{name}} from basket",
@@ -106,6 +114,16 @@
     "incomplete": "Partial total. Items without a price: {{count}}."
   },
   "trends": {
+    "select": "Select vegetable",
+    "range": "Chart period",
+    "daysShort": "{{days}}D",
+    "perKg": "Price per kg",
+    "min": "Low",
+    "max": "High",
+    "start": "Start",
+    "end": "End",
+    "change": "Change",
+    "changePct": "Change (%)",
     "title": "Price trends for {{name}}",
     "period": "Last {{days}} days",
     "date": "Date",
