@@ -1,16 +1,18 @@
 import { useState } from 'react'
-import { ClipboardPenLine, HardDrive, Store, Users } from 'lucide-react'
+import { ClipboardPenLine, HardDrive, FileUp, Store, Users } from 'lucide-react'
 import type { AppData } from '../hooks/useAppState'
 import { useI18n } from '../i18n/useI18n'
 import { LanguageToggle } from './LanguageToggle'
 import { AdminRateTab } from './manage/AdminRateTab'
 import { CommunityReportTab } from './manage/CommunityReportTab'
+import { ImportTab } from './manage/ImportTab'
 import { VendorUpdateTab } from './manage/VendorUpdateTab'
 
 const tabs = [
   ['adminTab', ClipboardPenLine, AdminRateTab],
   ['vendorTab', Store, VendorUpdateTab],
   ['communityTab', Users, CommunityReportTab],
+  ['import', FileUp, ImportTab],
 ] as const
 
 export function ManagePage({ data }: { data: AppData }) {
@@ -28,7 +30,7 @@ export function ManagePage({ data }: { data: AppData }) {
         <div className="w-48 text-sm"><LanguageToggle /></div>
       </div>
       <div role="tablist" aria-label={t('manage.title')}
-        className="my-6 grid grid-cols-3 gap-1 rounded-2xl border border-stone-200 bg-white p-1 shadow-xs sm:max-w-xl">
+        className="my-6 grid grid-cols-2 sm:grid-cols-4 gap-1 rounded-2xl border border-stone-200 bg-white p-1 shadow-xs sm:max-w-4xl">
         {tabs.map(([key, Icon], index) => (
           <button key={key} role="tab" id={key} aria-selected={active === index} aria-controls={key + '-panel'}
             tabIndex={active === index ? 0 : -1} onClick={() => setActive(index)}
@@ -40,7 +42,7 @@ export function ManagePage({ data }: { data: AppData }) {
               setActive(next)
               document.getElementById(tabs[next][0])?.focus()
             }}
-            className="flex min-h-11 cursor-pointer flex-col items-center justify-center gap-1 rounded-xl p-2 text-sm font-semibold text-emerald-950 hover:bg-emerald-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800 aria-selected:bg-emerald-800 aria-selected:text-white sm:flex-row sm:gap-2">
+            className="flex min-h-11 cursor-pointer flex-col items-center justify-center gap-1 rounded-xl p-2 text-sm font-semibold text-emerald-950 hover:bg-emerald-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800 aria-selected:bg-emerald-800 aria-selected:text-white md:flex-row md:gap-2">
             <Icon aria-hidden size={18} />{t(`manage.${key}`)}
           </button>
         ))}

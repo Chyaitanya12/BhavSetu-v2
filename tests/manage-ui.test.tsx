@@ -71,18 +71,31 @@ describe('app navigation', () => {
     }
   })
 
-  it('exposes only three tabs with selected panels and keyboard focus', () => {
+  it('exposes four ordered tabs and wraps keyboard focus in both directions', () => {
     render(<App />)
     const tabs = within(screen.getByRole('tablist', { name: manage.title })).getAllByRole('tab')
-    expect(tabs).toHaveLength(3)
-    for (const name of [manage.adminTab, manage.vendorTab, manage.communityTab]) {
+    const names = [manage.adminTab, manage.vendorTab, manage.communityTab, manage.import]
+    expect(tabs).toHaveLength(4)
+    for (const [index, name] of names.entries()) {
+      expect(tabs[index]).toHaveAccessibleName(name)
       fireEvent.click(tab(name))
       for (const item of tabs) expect(item).toHaveAttribute('aria-selected', String(item === tab(name)))
       expect(screen.getByRole('tabpanel', { name })).toHaveAttribute('id', tab(name).getAttribute('aria-controls'))
     }
-    fireEvent.keyDown(tab(manage.communityTab), { key: 'ArrowRight' })
+    fireEvent.click(tab(manage.adminTab))
+    tab(manage.adminTab).focus()
+    function move(key: 'ArrowRight' | 'ArrowLeft', name: string) {
+      fireEvent.keyDown(document.activeElement!, { key })
+      expect(tab(name)).toHaveFocus()
+      expect(tab(name)).toHaveAttribute('aria-selected', 'true')
+    }
+    move('ArrowRight', manage.vendorTab)
+    move('ArrowRight', manage.communityTab)
+    move('ArrowRight', manage.import)
+    fireEvent.keyDown(tab(manage.import), { key: 'ArrowRight' })
     expect(tab(manage.adminTab)).toHaveFocus()
     expect(tab(manage.adminTab)).toHaveAttribute('aria-selected', 'true')
+    for (const name of [...names].reverse()) move('ArrowLeft', name)
   })
 })
 
