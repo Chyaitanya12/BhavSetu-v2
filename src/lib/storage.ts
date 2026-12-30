@@ -4,6 +4,31 @@ import type { CommunityReport, Offering, VendorProfile } from '../types'
 
 export const APP_STATE_KEY = 'bhavsetu:v1:state'
 
+export const BASKET_KEY = 'bhavsetu:v1:basket'
+const BasketSchema = z.array(z.tuple([z.string().min(1), z.number().finite().positive()]))
+
+export function loadBasket() {
+  try {
+    const raw = globalThis.localStorage.getItem(BASKET_KEY)
+    const saved = BasketSchema.parse(raw === null ? [] : JSON.parse(raw))
+    return { quantities: Object.fromEntries(saved.map(([id, kg]) => [id, String(kg)])), error: false }
+  } catch {
+    return { quantities: {} as Record<string, string>, error: true }
+  }
+}
+
+export function saveBasket(quantities: Record<string, string>): boolean {
+  try {
+    const entries = Object.entries(quantities).map(([id, value]) => [id, Number(value)] as const)
+    const saved = BasketSchema.parse(entries.filter(([, kg]) => kg !== 0))
+    if (saved.length) globalThis.localStorage.setItem(BASKET_KEY, JSON.stringify(saved))
+    else globalThis.localStorage.removeItem(BASKET_KEY)
+    return true
+  } catch {
+    return false
+  }
+}
+
 export interface StorageLike {
   getItem(key: string): string | null
   setItem(key: string, value: string): void
@@ -14,6 +39,8 @@ export interface StorageLike {
 // same price constraints without claiming that a user edit came from a mandi.
 export const ManualRateSchema = CommunityReportSchema.shape.proposedRate.safeExtend({
   source: z.literal('manual'),
+  // Normalized kg prices cannot recover fractional quintal endpoints.
+  originalQuintalRange: z.tuple([RateEntrySchema.shape.minPrice, RateEntrySchema.shape.maxPrice]).optional(),
   sourceNote: RateEntrySchema.shape.sourceNote,
   verificationStatus: z.literal('unverified'),
   isSyntheticDemo: z.literal(false),
@@ -99,6 +126,7 @@ export function saveAppState(state: unknown, storage?: StorageLike): { ok: true,
 export function resetDemoState(storage?: StorageLike): { ok: true } | WriteFailure {
   try {
     const target = storage ?? globalThis.localStorage
+    target.removeItem(BASKET_KEY)
     target.removeItem(APP_STATE_KEY)
     return { ok: true }
   } catch (error) {
@@ -110,13 +138,15 @@ function upsert<T>(rows: readonly T[], value: T, matches: (row: T) => boolean): 
   return [...rows.filter(row => !matches(row)), value]
 }
 
-// Callers supply the edit timestamp so updates remain deterministic.
-export function upsertRate(state: AppState, input: StoredRate, updatedAt: string): AppState {
+export function rateKey(r: StoredRate) {
+  return JSON.stringify([r.marketId, r.commodityId, r.priceType, r.observedDate, r.variety, r.grade, r.unit])
+}
+
+export function upsertRate(state: AppState, input: StoredRate, updatedAt: string, original?: StoredRate): AppState {
   const rate = StoredRateSchema.parse(input)
-  const rates = upsert(state.rates, rate, row =>
-    row.marketId === rate.marketId && row.commodityId === rate.commodityId &&
-    row.priceType === rate.priceType && row.observedDate === rate.observedDate &&
-    row.variety === rate.variety && row.grade === rate.grade && row.unit === rate.unit)
+  const replaced = new Set([rateKey(rate)])
+  if (original) replaced.add(rateKey(original))
+  const rates = upsert(state.rates, rate, row => replaced.has(rateKey(row)))
   return AppStateSchema.parse({ ...state, rates, updatedAt })
 }
 

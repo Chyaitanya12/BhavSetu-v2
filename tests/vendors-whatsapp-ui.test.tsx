@@ -61,7 +61,8 @@ function checkedSlip(phone: string, label = en.whatsapp.open) {
   const href = link.getAttribute('href')!
   expect(link).toHaveAttribute('target', '_blank')
   expect(link).toHaveAttribute('rel', 'noopener noreferrer')
-  expect(href).toBe(`https://wa.me/${phone}?text=${encodeURIComponent(text)}`)
+  expect(href).not.toContain(phone)
+  expect(href).toBe(`https://wa.me/?text=${encodeURIComponent(text)}`)
   expect(decodeURIComponent(href.split('?text=')[1])).toBe(text)
   expect(text).not.toMatch(/NaN|Infinity|undefined|\{\{/)
   return text

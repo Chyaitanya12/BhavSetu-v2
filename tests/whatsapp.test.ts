@@ -55,7 +55,6 @@ describe('demo contacts', () => {
     const vendor = vendors.find(v => v.whatsappNumber === phone)!
     expect(isApprovedDemoVendorContact(vendor)).toBe(true)
     expect(vendor.offerings[0]).toMatchObject({ availabilityStatus: status, availableQty: stock })
-    expect(buildWhatsAppUrl(phone, 'demo')).toBe(`https://wa.me/${phone}?text=demo`)
     const check = (quantity: number) => validateOrderDraft(order(vendor, quantity), vendor, commodities)
     if (stock === 0) {
       expect(check(1)).toMatchObject({ ok: false, code: 'OUT_OF_STOCK' })
@@ -172,8 +171,8 @@ describe('buildWhatsAppOrderSlip', () => {
 describe('buildWhatsAppUrl', () => {
   it('encodes all text exactly once, including newlines, currency and query delimiters', () => {
     const message = 'हिन्दी & मराठी\n₹31.14 + 5% ? # = %20'
-    const url = buildWhatsAppUrl(farmer.whatsappNumber, message)
-    expect(url).toBe(`https://wa.me/919000000001?text=${encodeURIComponent(message)}`)
+    const url = buildWhatsAppUrl(message)
+    expect(url).toBe(`https://wa.me/?text=${encodeURIComponent(message)}`)
     expect(decodeURIComponent(url!.split('?text=')[1])).toBe(message)
   })
 
@@ -181,17 +180,14 @@ describe('buildWhatsAppUrl', () => {
     const input = { ...order(farmer, 1), locale: 'mr' as const }
     const slip = buildWhatsAppOrderSlip(input, farmer, market, commodities, { onion: reference.modalPrice })
     expect(slip).toContain('कांदा — 1 किलो ≈ ₹31.14 (संदर्भ माहिती)')
-    const url = buildWhatsAppUrl(farmer.whatsappNumber, slip)
-    expect(url).toMatch(/^https:\/\/wa\.me\/919000000001\?text=/)
+    const url = buildWhatsAppUrl(slip)
+    expect(url).toMatch(/^https:\/\/wa\.me\/\?text=/)
     expect(decodeURIComponent(url!.split('?text=')[1])).toBe(slip)
   })
 
-  it('requires allowlisted digits and a nonempty, encodable message', () => {
-    for (const number of [unapproved, formatted, '', farmer.whatsappNumber + '?text=x', 'x' + farmer.whatsappNumber]) {
-      expect(buildWhatsAppUrl(number, 'demo')).toBeNull()
-    }
+  it('requires a nonempty, encodable message', () => {
     for (const message of ['', '  ', '\ud800']) {
-      expect(buildWhatsAppUrl(farmer.whatsappNumber, message)).toBeNull()
+      expect(buildWhatsAppUrl(message)).toBeNull()
     }
   })
 })

@@ -131,11 +131,11 @@ export function buildWhatsAppOrderSlip(
   return lines.join('\n')
 }
 
-/** Demo URL string for tests and previews only. The live handoff must be recipient-free. */
-export function buildWhatsAppUrl(phone: string, message: string): string | null {
-  if (!demoNumbers.has(phone) || typeof message !== 'string' || !message.trim()) return null
+/** The buyer chooses a recipient in WhatsApp. */
+export function buildWhatsAppUrl(message: string): string | null {
+  if (typeof message !== 'string' || !message.trim()) return null
   try {
-    return `https://wa.me/${phone}?text=${encodeURIComponent(message)}`
+    return `https://wa.me/?text=${encodeURIComponent(message)}`
   } catch {
     // A lone UTF-16 surrogate cannot round-trip through encodeURIComponent.
     return null

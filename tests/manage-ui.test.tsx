@@ -5,7 +5,7 @@ import en from '../src/i18n/en.json'
 import hi from '../src/i18n/hi.json'
 import mr from '../src/i18n/mr.json'
 import { t } from '../src/i18n'
-import { APP_STATE_KEY, AppStateSchema } from '../src/lib/storage'
+import { APP_STATE_KEY, AppStateSchema, BASKET_KEY } from '../src/lib/storage'
 import { vendors } from '../data/vendors-seed.json'
 import { rates } from '../data/rates-seed.json'
 
@@ -32,6 +32,7 @@ afterEach(() => {
   vi.restoreAllMocks()
   vi.unstubAllGlobals()
   localStorage.removeItem(APP_STATE_KEY)
+  localStorage.removeItem(BASKET_KEY)
   localStorage.removeItem(localeKey)
   localStorage.removeItem('unrelated')
   history.replaceState(null, '', originalPath)
@@ -113,6 +114,51 @@ describe('manual entries and backups', () => {
     expect(localStorage.getItem(APP_STATE_KEY)).toBeNull()
   })
 
+  it('replaces the original key on successive date edits', () => {
+    render(<App />)
+    prices()
+    click(common.save)
+    fireEvent.click(screen.getByText(manage.edit))
+    for (const date of ['2026-12-28', '2026-12-27']) {
+      change(screen.getByLabelText(manage.date), date)
+      click(common.save)
+      expect(saved().rates.map(r => r.observedDate)).toEqual([date])
+    }
+  })
+
+  it('retains fractional quintal prices through editing and resaving', () => {
+    render(<App />)
+    click('₹/quintal')
+    prices('2000.12', '2000.34', '2000.47')
+    click(common.save)
+    const original = saved().rates
+    expect(original).toMatchObject([{ originalPrice: 2000.34, modalPrice: 20 }])
+    fireEvent.click(screen.getByText(manage.edit))
+    expect(screen.getByLabelText(manage.min)).toHaveValue(2000.12)
+    expect(screen.getByLabelText(manage.modal)).toHaveValue(2000.34)
+    expect(screen.getByLabelText(manage.max)).toHaveValue(2000.47)
+    click(common.save)
+    expect(saved().rates).toEqual(original)
+  })
+
+  it('keeps the original modal quote when a v1 record has no raw endpoints', () => {
+    const view = render(<App />)
+    click('₹/quintal')
+    prices('2110.75', '2110.75', '2110.75')
+    click(common.save)
+    const state = saved()
+    const rate = state.rates[0]
+    if (rate.source === 'manual') delete rate.originalQuintalRange
+    view.unmount()
+    localStorage.setItem(APP_STATE_KEY, JSON.stringify(state))
+    render(<App />)
+    fireEvent.click(screen.getByText(manage.edit))
+    expect(screen.getByLabelText(manage.modal)).toHaveValue(2110.75)
+    click(common.save)
+    expect(screen.getByText(manage.saved)).toBeVisible()
+    expect(saved().rates[0]).toMatchObject({ originalPrice: 2110.75, modalPrice: 21.11 })
+  })
+
   it('overlays the same seed key on Home immediately and after a fresh mount', () => {
     const view = render(<App />)
     selectItwara()
@@ -164,6 +210,7 @@ describe('manual entries and backups', () => {
   it('requires inline confirmation and preserves locale and unrelated keys', () => {
     const confirm = vi.spyOn(window, 'confirm').mockReturnValue(true)
     const alert = vi.spyOn(window, 'alert').mockImplementation(() => {})
+    localStorage.setItem(BASKET_KEY, '[["onion",0.5]]')
     localStorage.setItem('unrelated', 'keep')
     render(<App />)
     prices()
@@ -174,7 +221,9 @@ describe('manual entries and backups', () => {
     click(mr.common.cancel)
     expect(saved().rates).toHaveLength(1)
     click(mr.manage.resetDemo)
+    expect(localStorage.getItem(BASKET_KEY)).not.toBeNull()
     click(mr.common.confirm)
+    expect(localStorage.getItem(BASKET_KEY)).toBeNull()
     expect(localStorage.getItem(APP_STATE_KEY)).toBeNull()
     expect(localStorage.getItem(localeKey)).toBe('mr')
     expect(localStorage.getItem('unrelated')).toBe('keep')

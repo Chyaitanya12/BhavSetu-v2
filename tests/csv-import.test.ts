@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import markets from '../data/markets.json'
 import seed from '../data/rates-seed.json'
 import { escapeCsvCell, serializeRatesToCsv } from '../src/lib/csv-export'
@@ -23,7 +23,25 @@ function row(changes: Record<string, string | number> = {}) {
   return header.split(',').map(key => escapeCsvCell(values[key])).join(',')
 }
 
+beforeEach(() => { vi.setSystemTime(new Date('2026-12-30T00:00:00Z')) })
+afterEach(() => { vi.useRealTimers() })
+
 describe('CSV records', () => {
+  it('rejects future observations but accepts the cutoff day', () => {
+    const csv = [header, row(), row({ observedDate: '2099-12-31' })].join('\n')
+    const preview = previewCsvImport(csv, { todayIsoDate: onion.observedDate })
+    expect(preview.validRows.map(r => r.rate)).toEqual([onion])
+    expect(preview.invalidRows).toEqual([{ row: 3, code: 'future_date', column: 'observedDate' }])
+  })
+
+  it('advances the cutoff at midnight in Nanded', () => {
+    const csv = serializeRatesToCsv([onion])
+    vi.setSystemTime(new Date('2026-12-27T18:29:59Z'))
+    expect(previewCsvImport(csv).invalidRows[0].code).toBe('future_date')
+    vi.setSystemTime(new Date('2026-12-27T18:30:00Z'))
+    expect(previewCsvImport(csv).stats.valid).toBe(1)
+  })
+
   it('round-trips all seed rates and a local manual rate with their exact provenance', () => {
     const manual: StoredRate = { ...onion, observedDate: '2026-12-29', source: 'manual',
       verificationStatus: 'unverified', sourceNote: 'कांदा, "प्याज"\r\nनांदेड' }

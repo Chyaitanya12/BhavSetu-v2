@@ -84,6 +84,20 @@ describe('import preview and confirmation', () => {
     expect(apply()).toBeDisabled()
   })
 
+  it('blocks future dates and excludes them when applying a mixed file', async () => {
+    open()
+    const future = { ...rate, observedDate: '2099-12-31' }
+    upload(serializeRatesToCsv([future]))
+    expect(await screen.findByText(en.validation.futureDate)).toBeVisible()
+    expect(apply()).toBeDisabled()
+    expect(raw()).toBeNull()
+    upload(serializeRatesToCsv([future, rate]))
+    await screen.findByText(rate.sourceNote)
+    expect(screen.getByText(en.validation.futureDate)).toBeVisible()
+    fireEvent.click(apply())
+    expect(saved().rates).toEqual([rate])
+  })
+
   it('identifies invalid spreadsheet rows and persists only the valid row', async () => {
     open()
     const line = csv.split('\r\n')[1]

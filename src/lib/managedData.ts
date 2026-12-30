@@ -2,15 +2,13 @@ import marketSeed from '../../data/markets.json'
 import rateSeed from '../../data/rates-seed.json'
 import vendorSeed from '../../data/vendors-seed.json'
 import { MarketsSeedSchema, RateEntrySchema, RatesSeedSchema, VendorsSeedSchema } from './schemas'
-import type { AppState, StoredRate } from './storage'
+import { rateKey, type AppState, type StoredRate } from './storage'
 
 export const { markets } = MarketsSeedSchema.parse(marketSeed)
 export const { commodities, rates: seedRates } = RatesSeedSchema.parse(rateSeed)
 export const { vendors: seedVendors } = VendorsSeedSchema.parse(vendorSeed)
 
-export function rateKey(r: StoredRate) {
-  return JSON.stringify([r.marketId, r.commodityId, r.priceType, r.observedDate, r.variety, r.grade, r.unit])
-}
+export { rateKey }
 
 export function mergeData(state: AppState) {
   const byKey = new Map(seedRates.map(r => [rateKey(r), r] as [string, StoredRate]))
@@ -29,7 +27,8 @@ export function mergeData(state: AppState) {
 // The pricing engine accepts only the seed shape. Use a temporary calculation
 // copy and resolve the original source by rateKey for display and export.
 export function pricingInput(rate: StoredRate) {
-  return rate.source === 'manual'
-    ? RateEntrySchema.parse({ ...rate, source: 'seed_reference', verificationStatus: 'reference' })
-    : rate
+  if (rate.source !== 'manual') return rate
+  const quote = { ...rate }
+  delete quote.originalQuintalRange
+  return RateEntrySchema.parse({ ...quote, source: 'seed_reference', verificationStatus: 'reference' })
 }
