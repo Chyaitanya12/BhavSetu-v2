@@ -4,22 +4,26 @@ import { getLocalizedText } from '../i18n'
 import { useI18n } from '../i18n/useI18n'
 import { isRateStale, type PricingComparisonRow } from '../lib/pricing'
 import type { Market, RateEntry } from '../types'
+import { rateKey } from '../lib/managedData'
+import type { StoredRate } from '../lib/storage'
 import { CommodityIcon } from './CommodityIcon'
 
 interface RateContext {
+  originals?: ReadonlyMap<string, StoredRate>
   markets: ReadonlyMap<string, Market>
   referenceDate: string
 }
 
 interface RateSideProps extends RateContext {
   type: RateEntry['priceType']
-  rate: RateEntry | null
+  rate: StoredRate | null
 }
 
 function RateSide({ type, rate, markets, referenceDate }: RateSideProps) {
   const { t, locale } = useI18n()
   const retail = type === 'retail'
   const market = rate && markets.get(rate.marketId)
+  const source = rate && (rate.source === 'manual' ? t('manage.manual') : t(`rates.sources.${rate.source}`))
   const stale = isRateStale(rate?.observedDate, referenceDate)
   const DateIcon = stale ? Clock : CalendarDays
   const SideIcon = retail ? Store : Warehouse
@@ -53,9 +57,9 @@ function RateSide({ type, rate, markets, referenceDate }: RateSideProps) {
           </time>
           <span
             className="mt-2 w-fit rounded-md bg-stone-100 px-2 py-1 text-xs font-medium text-stone-700"
-            title={t('rates.source', { source: t(`rates.sources.${rate.source}`) })}
+            title={t('rates.source', { source: source ?? '' })}
           >
-            {t(`rates.sources.${rate.source}`)}
+            {source}
           </span>
         </>
       ) : (
@@ -109,7 +113,10 @@ function Comparison({ row }: { row: PricingComparisonRow }) {
 export function RateComparisonCard({ row, ...context }: RateContext & { row: PricingComparisonRow }) {
   const { locale, t } = useI18n()
   const heading = useId()
-  const rate = row.retail ?? row.wholesale
+  const resolve = (rate: RateEntry | null) => rate && (context.originals?.get(rateKey(rate)) ?? rate)
+  const retail = resolve(row.retail)
+  const wholesale = resolve(row.wholesale)
+  const rate = retail?.source === 'manual' ? retail : wholesale ?? retail
   return (
     <article aria-labelledby={heading} className="flex min-w-0 flex-col rounded-2xl border border-stone-200 bg-white shadow-sm">
       <div className="flex flex-wrap items-center justify-between gap-2 px-4 pt-4 sm:px-5">
@@ -125,8 +132,8 @@ export function RateComparisonCard({ row, ...context }: RateContext & { row: Pri
         )}
       </div>
       <div className="grid grid-cols-2 px-4 pt-4 pb-5 sm:px-5">
-        <RateSide type="retail" rate={row.retail} {...context} />
-        <RateSide type="wholesale" rate={row.wholesale} {...context} />
+        <RateSide type="retail" rate={retail} {...context} />
+        <RateSide type="wholesale" rate={wholesale} {...context} />
       </div>
       <Comparison row={row} />
     </article>

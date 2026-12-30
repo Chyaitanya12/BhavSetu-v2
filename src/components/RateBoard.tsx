@@ -1,11 +1,11 @@
 import { useRef, useState } from 'react'
 import { ChartLine, Info, Search, SearchX, ShoppingBasket, Sprout, Store, X } from 'lucide-react'
-import marketSeed from '../../data/markets.json'
-import rateSeed from '../../data/rates-seed.json'
+import { commodities, markets, pricingInput, rateKey, seedRates } from '../lib/managedData'
+import type { StoredRate } from '../lib/storage'
+import type { VendorProfile } from '../types'
 import { getLocalizedText } from '../i18n'
 import { useI18n } from '../i18n/useI18n'
 import { aggregatePricingKpis, buildComparisonRows, filterCommoditiesByQuery } from '../lib/pricing'
-import { MarketsSeedSchema, RatesSeedSchema } from '../lib/schemas'
 import { BasketCalculator } from './BasketCalculator'
 import { KpiSummary } from './KpiSummary'
 import { LanguageToggle } from './LanguageToggle'
@@ -14,8 +14,6 @@ import { PriceTrendChart } from './PriceTrendChart'
 import { RateComparisonCard } from './RateComparisonCard'
 import { VendorDirectory } from './VendorDirectory'
 
-const { markets } = MarketsSeedSchema.parse(marketSeed)
-const { commodities, rates } = RatesSeedSchema.parse(rateSeed)
 const marketsById = new Map(markets.map(market => [market.id, market]))
 const nandedCalendar = new Intl.DateTimeFormat('en-CA', {
   timeZone: 'Asia/Kolkata', year: 'numeric', month: '2-digit', day: '2-digit',
@@ -83,12 +81,19 @@ function VegetableSearch({ query, onChange }: { query: string, onChange: (value:
   )
 }
 
-export function RateBoard({ referenceDate = nandedCalendar.format() }: { referenceDate?: string }) {
+interface BoardProps {
+  referenceDate?: string
+  rates?: readonly StoredRate[]
+  vendors?: readonly VendorProfile[]
+}
+
+export function RateBoard({ referenceDate = nandedCalendar.format(), rates = seedRates, vendors }: BoardProps) {
   const { t, locale } = useI18n()
   const [marketId, setMarketId] = useState('')
   const [query, setQuery] = useState('')
   const selected = marketsById.get(marketId)
-  const marketRows = buildComparisonRows(commodities, rates, referenceDate, selected?.id)
+  const originals = new Map(rates.map(r => [rateKey(r), r]))
+  const marketRows = buildComparisonRows(commodities, rates.map(pricingInput), referenceDate, selected?.id)
   const matches = filterCommoditiesByQuery(commodities, query)
   const rows = marketRows.filter(row => matches.includes(row.commodity) && (row.retail || row.wholesale))
   const kpis = aggregatePricingKpis(rows)
@@ -135,7 +140,7 @@ export function RateBoard({ referenceDate = nandedCalendar.format() }: { referen
         {rows.length ? (
           <div className="mt-5 grid grid-cols-1 gap-5 md:grid-cols-2 min-[1120px]:grid-cols-3">
             {rows.map(row => (
-              <RateComparisonCard key={row.commodity.id} row={row} markets={marketsById} referenceDate={referenceDate} />
+              <RateComparisonCard originals={originals} key={row.commodity.id} row={row} markets={marketsById} referenceDate={referenceDate} />
             ))}
           </div>
         ) : (
@@ -161,7 +166,7 @@ export function RateBoard({ referenceDate = nandedCalendar.format() }: { referen
           <BasketCalculator rows={marketRows} marketName={selected ? getLocalizedText(selected.name, locale) : t('market.all')} />
           <PriceTrendChart commodities={commodities} markets={marketsById} marketId={selected?.id} referenceDate={referenceDate} />
         </div>
-        <VendorDirectory markets={marketsById} marketId={selected?.id} commodities={matches} rates={rates} referenceDate={referenceDate} />
+        <VendorDirectory markets={marketsById} marketId={selected?.id} commodities={matches} vendors={vendors} rates={rates.filter(r => r.source !== 'manual')} referenceDate={referenceDate} />
       </main>
     </div>
   )

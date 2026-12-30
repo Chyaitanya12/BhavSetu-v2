@@ -23,6 +23,7 @@ function inStock(offer: Offering) {
 }
 
 interface DirectoryProps {
+  vendors?: readonly VendorProfile[]
   markets: ReadonlyMap<string, Market>
   marketId?: string
   commodities: readonly Commodity[]
@@ -221,11 +222,11 @@ export function SellerOrder({ vendor, market, commodities, rates, referenceDate 
   )
 }
 
-export function VendorDirectory({ markets, marketId, commodities, rates, referenceDate }: DirectoryProps) {
+export function VendorDirectory({ vendors = profiles.data?.vendors ?? [], markets, marketId, commodities, rates, referenceDate }: DirectoryProps) {
   const { t } = useI18n()
   const [selectedId, setSelectedId] = useState('')
   const editor = useRef<HTMLDivElement>(null)
-  const sellers = (profiles.data?.vendors ?? []).flatMap(vendor => {
+  const sellers = vendors.flatMap(vendor => {
     const market = markets.get(vendor.marketId)
     if (!market || (marketId && market.id !== marketId)) return []
     const offerings = vendor.offerings.filter(o => commodities.some(c => c.id === o.commodityId))
