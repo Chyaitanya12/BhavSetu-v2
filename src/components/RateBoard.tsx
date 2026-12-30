@@ -90,6 +90,7 @@ interface BoardProps {
 export function RateBoard({ referenceDate = nandedCalendar.format(), rates = seedRates, vendors }: BoardProps) {
   const { t, locale } = useI18n()
   const [marketId, setMarketId] = useState('')
+  const marketSelect = useRef<HTMLSelectElement>(null)
   const [query, setQuery] = useState('')
   const selected = marketsById.get(marketId)
   const originals = new Map(rates.map(r => [rateKey(r), r]))
@@ -133,7 +134,7 @@ export function RateBoard({ referenceDate = nandedCalendar.format(), rates = see
             </span>
           </h2>
           <VegetableSearch query={query} onChange={setQuery} />
-          <MarketSelector markets={markets} selected={selected} onChange={setMarketId} />
+          <MarketSelector ref={marketSelect} markets={markets} selected={selected} onChange={setMarketId} />
         </div>
         {selected && <MarketDetails market={selected} />}
 
@@ -154,7 +155,10 @@ export function RateBoard({ referenceDate = nandedCalendar.format(), rates = see
             {selected && matches.length > 0 && (
               <button
                 type="button"
-                onClick={() => setMarketId('')}
+                onClick={() => {
+                  setMarketId('')
+                  marketSelect.current?.focus()
+                }}
                 className="mt-4 min-h-11 cursor-pointer rounded-xl bg-emerald-800 px-4 font-medium text-white hover:bg-emerald-900 focus-visible:ring-2 focus-visible:ring-emerald-800 focus-visible:ring-offset-2"
               >
                 {t('market.all')}

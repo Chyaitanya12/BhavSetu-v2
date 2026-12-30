@@ -41,7 +41,8 @@ export function useRateFields(initial?: Fields) {
         </select>
       </label>
       <label className="min-w-0">{t('manage.date')}
-        <input type="date" required className={field} value={values.observedDate} max={today()}
+        <input type="date" required className={field + ' focus-within:outline-2 focus-within:outline-emerald-800'}
+          value={values.observedDate} max={today()}
           onChange={e => set({ ...values, observedDate: e.target.value })} />
       </label>
     </div>

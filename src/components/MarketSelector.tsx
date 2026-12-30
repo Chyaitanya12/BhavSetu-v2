@@ -1,4 +1,4 @@
-import { useId } from 'react'
+import { useId, type Ref } from 'react'
 import { ChevronDown, MapPin, Store } from 'lucide-react'
 import { getLocalizedText } from '../i18n'
 import { useI18n } from '../i18n/useI18n'
@@ -6,12 +6,13 @@ import { MarketSchema } from '../lib/schemas'
 import type { Market } from '../types'
 
 interface MarketSelectorProps {
+  ref?: Ref<HTMLSelectElement>
   markets: readonly Market[]
   selected?: Market
   onChange: (id: string) => void
 }
 
-export function MarketSelector({ markets, selected, onChange }: MarketSelectorProps) {
+export function MarketSelector({ ref, markets, selected, onChange }: MarketSelectorProps) {
   const { locale, t } = useI18n()
   const id = useId()
 
@@ -21,6 +22,7 @@ export function MarketSelector({ markets, selected, onChange }: MarketSelectorPr
       <div className="relative">
         <MapPin aria-hidden className="pointer-events-none absolute top-3.5 left-3.5 size-5 text-emerald-800" />
         <select
+          ref={ref}
           id={id}
           value={selected?.id ?? ''}
           onChange={event => onChange(event.target.value)}
