@@ -197,6 +197,34 @@ describe('local listings and reports', () => {
     checkSeller()
   })
 
+  it('uses the seed only as fallback until three local observations qualify', () => {
+    render(<App />)
+    function recordRate(date: string) {
+      fireEvent.click(tab(manage.adminTab))
+      selectItwara()
+      change(screen.getByLabelText(manage.date), date)
+      prices('20', '20', '20')
+      click(common.save)
+    }
+    function reportOnion() {
+      fireEvent.click(tab(manage.communityTab))
+      selectItwara()
+      change(screen.getByLabelText(manage.proposal), '85')
+      click(common.save)
+      return saved().communityReports.at(-1)
+    }
+
+    recordRate('2026-12-26')
+    recordRate('2026-12-27')
+    expect(reportOnion()).toMatchObject({
+      baselineSource: 'seed_modal', baseline: 85, deviationPct: 0, isOutlier: false,
+    })
+    recordRate('2026-12-25')
+    expect(reportOnion()).toMatchObject({
+      baselineSource: 'market_median', baseline: 20, deviationPct: 325, isOutlier: true,
+    })
+  })
+
   it.each([['170', '+100'], ['17', '-80']])('flags ₹%s and keeps reports out of rates', (value, deviation) => {
     render(<App />)
     fireEvent.click(tab(manage.communityTab))

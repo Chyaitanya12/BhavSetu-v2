@@ -31,7 +31,7 @@ export function CommunityReportTab({ data }: { data: AppData }) {
   const [feedback, setFeedback] = useState<TranslationKey | null>(null)
   const result = price && !dateError ? evaluateOutlier({
     ...values, rateType: values.priceType, proposedPrice: Number(price),
-  }, markets, data.rates, seedRates) : null
+  }, markets, data.rates.filter(rate => rate.source === 'manual'), seedRates) : null
   const recent = data.state.communityReports.slice(-5).reverse()
   return (
     <>
