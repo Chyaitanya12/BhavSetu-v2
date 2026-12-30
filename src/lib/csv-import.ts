@@ -1,5 +1,5 @@
 import { rateKey } from './managedData'
-import { daysBetweenDates, quintalToKg } from './pricing'
+import { daysBetweenDates, nandedDate, quintalToKg } from './pricing'
 import { RateEntrySchema } from './schemas'
 import { AppStateSchema, StoredRateSchema, type AppState, type StoredRate } from './storage'
 
@@ -7,9 +7,10 @@ type Column = keyof StoredRate
 const columns = Object.keys(RateEntrySchema.shape) as Column[]
 type HeaderCode = 'empty_file' | 'malformed_header' | 'missing_header' | 'duplicate_header' | 'unexpected_header'
 type RowCode = 'malformed_csv' | 'column_count' | 'unknown_market' | 'unknown_commodity' |
-  'invalid_date' | 'invalid_price' | 'price_range' | 'invalid_unit' | 'invalid_rate'
+  'invalid_date' | 'future_date' | 'invalid_price' | 'price_range' | 'invalid_unit' | 'invalid_rate'
 
 export interface ImportOptions {
+  todayIsoDate?: string
   marketIds?: ReadonlySet<string>
   commodityIds?: ReadonlySet<string>
   existingRates?: readonly StoredRate[]
@@ -87,13 +88,15 @@ function unit(value: string) {
   return value === 'per_kg' ? 'kg' : value === 'per_quintal' ? 'quintal' : value
 }
 
-function parseRate(raw: Record<Column, string>, options: ImportOptions) {
+function parseRate(raw: Record<Column, string>, options: ImportOptions, today: string) {
   function error(code: RowCode, column?: Column) {
     return { ok: false as const, code, column }
   }
   if (options.marketIds && !options.marketIds.has(raw.marketId)) return error('unknown_market', 'marketId')
   if (options.commodityIds && !options.commodityIds.has(raw.commodityId)) return error('unknown_commodity', 'commodityId')
-  if (daysBetweenDates(raw.observedDate, raw.observedDate) === null) return error('invalid_date', 'observedDate')
+  const age = daysBetweenDates(raw.observedDate, today)
+  if (age !== null && age < 0) return error('future_date', 'observedDate')
+  if (age === null) return error('invalid_date', 'observedDate')
 
   const originalUnit = unit(raw.originalUnit)
   const priceUnit = unit(raw.unit)
@@ -135,6 +138,7 @@ export function previewCsvImport(csv: string, options: ImportOptions = {}): Impo
   if (!header || preview.headerErrors.length) return preview
 
   const headers = header.cells.map(c => c.trim())
+  const today = options.todayIsoDate ?? nandedDate(Date.now())
   const stored = new Set(options.existingRates?.map(rateKey))
   const first = new Map<string, number>()
   for (const { row, cells, malformed } of rows) {
@@ -143,7 +147,7 @@ export function previewCsvImport(csv: string, options: ImportOptions = {}): Impo
       continue
     }
     const raw = Object.fromEntries(headers.map((key, i) => [key, cells[i].trim()])) as Record<Column, string>
-    const result = parseRate(raw, options)
+    const result = parseRate(raw, options, today)
     if (!result.ok) {
       preview.invalidRows.push({ row, code: result.code, column: result.column })
       continue

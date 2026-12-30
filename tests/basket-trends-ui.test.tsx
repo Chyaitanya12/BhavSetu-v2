@@ -9,6 +9,7 @@ import hi from '../src/i18n/hi.json'
 import mr from '../src/i18n/mr.json'
 import { t } from '../src/i18n'
 import { buildComparisonRows } from '../src/lib/pricing'
+import { BASKET_KEY } from '../src/lib/storage'
 import { RatesSeedSchema } from '../src/lib/schemas'
 
 const referenceDate = '2026-12-29'
@@ -18,6 +19,7 @@ afterEach(() => {
   cleanup()
   vi.restoreAllMocks()
   vi.unstubAllGlobals()
+  localStorage.removeItem(BASKET_KEY)
   window.localStorage.removeItem('bhavsetu:v1:locale')
   document.documentElement.lang = originalLang
 })
@@ -44,6 +46,27 @@ function expectTotal(label: string, value: string) {
 }
 
 describe('household basket UI', () => {
+  it('restores fractional quantities after remount and clears them on basket reset', () => {
+    renderBoard()
+    edit(quantity('Onion'), '0.5')
+    cleanup()
+    const { basket } = renderBoard()
+    expect(quantity('Onion')).toHaveValue(0.5)
+    expectTotal(en.basket.retailTotal, '₹42.50')
+    fireEvent.click(basket.getByRole('button', { name: en.basket.reset }))
+    expect(localStorage.getItem(BASKET_KEY)).toBeNull()
+  })
+
+  it('rejects invalid stored quantities and keeps working when writes fail', () => {
+    localStorage.setItem(BASKET_KEY, '[["onion",-1]]')
+    const { basket } = renderBoard()
+    expect(basket.getByText(en.basket.empty)).toBeVisible()
+    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => { throw new Error('blocked') })
+    edit(quantity('Onion'), '1')
+    expectTotal(en.basket.retailTotal, '₹85.00')
+    expect(basket.getByText(en.errors.storage)).toBeVisible()
+  })
+
   it('prices fractional kilograms and explains why the seed snapshots cannot show savings', () => {
     const { basket } = renderBoard()
     expect(basket.getByText(en.basket.empty)).toBeVisible()

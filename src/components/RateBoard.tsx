@@ -1,11 +1,11 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { ChartLine, Info, Search, SearchX, ShoppingBasket, Sprout, Store, X } from 'lucide-react'
 import { commodities, markets, pricingInput, rateKey, seedRates } from '../lib/managedData'
 import type { StoredRate } from '../lib/storage'
 import type { VendorProfile } from '../types'
 import { getLocalizedText } from '../i18n'
 import { useI18n } from '../i18n/useI18n'
-import { aggregatePricingKpis, buildComparisonRows, filterCommoditiesByQuery } from '../lib/pricing'
+import { aggregatePricingKpis, buildComparisonRows, filterCommoditiesByQuery, nandedDate } from '../lib/pricing'
 import { BasketCalculator } from './BasketCalculator'
 import { KpiSummary } from './KpiSummary'
 import { LanguageToggle } from './LanguageToggle'
@@ -15,9 +15,6 @@ import { RateComparisonCard } from './RateComparisonCard'
 import { VendorDirectory } from './VendorDirectory'
 
 const marketsById = new Map(markets.map(market => [market.id, market]))
-const nandedCalendar = new Intl.DateTimeFormat('en-CA', {
-  timeZone: 'Asia/Kolkata', year: 'numeric', month: '2-digit', day: '2-digit',
-})
 
 function BoardHeader() {
   const { t } = useI18n()
@@ -87,7 +84,23 @@ interface BoardProps {
   vendors?: readonly VendorProfile[]
 }
 
-export function RateBoard({ referenceDate = nandedCalendar.format(), rates = seedRates, vendors }: BoardProps) {
+export function RateBoard({ referenceDate: fixedDate, rates = seedRates, vendors }: BoardProps) {
+  const [today, setToday] = useState(() => nandedDate(Date.now()))
+  const referenceDate = fixedDate ?? today
+  useEffect(() => {
+    if (fixedDate !== undefined) return
+    let timer: ReturnType<typeof setTimeout>
+    function refresh() {
+      const now = Date.now()
+      const date = nandedDate(now)
+      setToday(date)
+      const nextMidnight = Date.parse(date + 'T00:00:00+05:30') + 86_400_000
+      timer = setTimeout(refresh, nextMidnight - now)
+    }
+    refresh()
+    return () => clearTimeout(timer)
+  }, [fixedDate])
+
   const { t, locale } = useI18n()
   const [marketId, setMarketId] = useState('')
   const marketSelect = useRef<HTMLSelectElement>(null)

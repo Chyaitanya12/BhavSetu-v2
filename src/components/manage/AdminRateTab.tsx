@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { Download, RotateCcw, Save } from 'lucide-react'
 import type { AppData } from '../../hooks/useAppState'
 import { getLocalizedText, type TranslationKey } from '../../i18n'
@@ -14,10 +14,17 @@ function RateForm({ data, initial }: { data: AppData, initial?: StoredRate }) {
   const { t } = useI18n()
   const { values, fields, dateError } = useRateFields(initial)
   const [unit, setUnit] = useState(initial?.originalUnit ?? 'kg')
-  const [prices, setPrices] = useState(() => initial
-    ? [initial.minPrice, initial.modalPrice, initial.maxPrice].map(p =>
-      String(initial.originalUnit === 'kg' ? p : Math.round(p * 100)))
-    : ['', '', ''])
+  const original = useRef(initial)
+  const [prices, setPrices] = useState(() => {
+    if (!initial) return ['', '', '']
+    const { minPrice, modalPrice, maxPrice, originalPrice } = initial
+    if (initial.originalUnit === 'kg') return [minPrice, modalPrice, maxPrice].map(String)
+    const range = initial.source === 'manual' && initial.originalQuintalRange
+    // Older rows store only the exact modal quote. Keep tied endpoints in range.
+    const [min, max] = range || [Math.min(Math.round(minPrice * 100), originalPrice),
+      Math.max(Math.round(maxPrice * 100), originalPrice)]
+    return [min, originalPrice, max].map(String)
+  })
   const [note, setNote] = useState(initial?.sourceNote ?? '')
   const [message, setMessage] = useState<TranslationKey | null>(null)
   const valid = prices.every(p => p !== '' && Number.isFinite(Number(p)) && Number(p) >= 0)
@@ -25,7 +32,9 @@ function RateForm({ data, initial }: { data: AppData, initial?: StoredRate }) {
   const ordered = Number(prices[0]) <= Number(prices[1]) && Number(prices[1]) <= Number(prices[2])
   const rate = ManualRateSchema.safeParse({
     ...values, minPrice, modalPrice, maxPrice, unit: 'kg', originalUnit: unit, originalPrice: Number(prices[1]),
-    grade: null, variety: null, source: 'manual', sourceNote: note.trim() || t('manage.manual'),
+    ...(unit === 'quintal' && { originalQuintalRange: [Number(prices[0]), Number(prices[2])] }),
+    grade: initial?.grade ?? null, variety: initial?.variety ?? null,
+    source: 'manual', sourceNote: note.trim() || t('manage.manual'),
     verificationStatus: 'unverified', isSyntheticDemo: false,
   })
 
@@ -37,7 +46,9 @@ function RateForm({ data, initial }: { data: AppData, initial?: StoredRate }) {
       if (!ordered || !rate.success) return setMessage('validation.priceRange')
       // Check compatibility with the read-only RateEntrySchema used by the board.
       pricingInput(rate.data)
-      setMessage(data.save(upsertRate(data.state, rate.data, new Date().toISOString())))
+      const result = data.save(upsertRate(data.state, rate.data, new Date().toISOString(), original.current))
+      if (initial && result !== 'manage.conflict' && result !== 'manage.invalid_state') original.current = rate.data
+      setMessage(result)
     }}>
       <h2 className="text-xl font-bold">{t('manage.admin')}</h2>
       {fields}

@@ -4,6 +4,7 @@ import { getLocalizedText } from '../i18n'
 import { useI18n } from '../i18n/useI18n'
 import { calculateBasket, type BasketLine } from '../lib/basket'
 import type { PricingComparisonRow } from '../lib/pricing'
+import { loadBasket, saveBasket } from '../lib/storage'
 import { CommodityIcon } from './CommodityIcon'
 
 const step = 0.25
@@ -89,7 +90,10 @@ interface BasketProps {
 
 export function BasketCalculator({ rows, marketName }: BasketProps) {
   const { locale, t } = useI18n()
-  const [quantities, setQuantities] = useState<Record<string, string>>({})
+  const [{ quantities, error }, setBasket] = useState(loadBasket)
+  function updateBasket(next: Record<string, string>) {
+    setBasket({ quantities: next, error: !saveBasket(next) })
+  }
   const basket = calculateBasket(
     Object.entries(quantities).map(([commodityId, value]) => ({ commodityId, quantityKg: Number(value) })),
     rows,
@@ -122,13 +126,14 @@ export function BasketCalculator({ rows, marketName }: BasketProps) {
           {t('basket.title')}
         </h2>
         <button
-          type="button" onClick={() => setQuantities({})}
+          type="button" onClick={() => updateBasket({})}
           className={`flex min-h-11 cursor-pointer items-center gap-1.5 rounded-lg px-1 text-sm font-semibold text-emerald-800 hover:underline ${focus}`}
         >
           <RotateCcw aria-hidden size={15} />
           {t('basket.reset')}
         </button>
       </div>
+      {error && <p role="status">{t('errors.storage')}</p>}
       <p className="mt-2 flex items-center gap-2 text-sm text-stone-600">
         <MapPin aria-hidden size={16} />
         {marketName}
@@ -181,7 +186,7 @@ export function BasketCalculator({ rows, marketName }: BasketProps) {
                 </span>
                 <QuantityControl
                   name={name} value={quantities[id] ?? '0'}
-                  onChange={value => setQuantities(current => ({ ...current, [id]: value }))}
+                  onChange={value => updateBasket({ ...quantities, [id]: value })}
                 />
               </div>
               {item && <LineAmounts item={item} money={money} />}

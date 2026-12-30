@@ -44,7 +44,7 @@ The summary shows tracked vegetables, comparable pairs, average markup, stale ra
 
 ### F2 · Estimate a household basket and explore trends
 
-Enter quantities in kg, including fractions such as `0.5`. The basket shows retail and wholesale totals separately, identifies missing prices and calculates savings only for comparable items. Quantities are temporary and clear on reload.
+Enter quantities in kg, including fractions such as `0.5`. The basket shows retail and wholesale totals separately, identifies missing prices and calculates savings only for comparable items. Quantities persist in this browser until you clear the basket or reset the demo.
 
 Switch between 7 and 30 days for onion, potato or tomato. The chart and daily table use a separate **synthetic demo** series (`synthetic_demo`) ending 28 December 2026. A window with too few points shows an insufficient-data message.
 
@@ -52,7 +52,7 @@ Switch between 7 and 30 days for onion, potato or tomato. The chart and daily ta
 
 Select an in-stock listing from the three fictional profiles. Choose quantity and fulfillment, then preview or copy the order slip in the active language. The WhatsApp link encodes the complete message, including Devanagari text.
 
-**Use preview or copy for demonstrations.** The current WhatsApp link includes a placeholder recipient. Do not call or send messages to the sample numbers. BhavSetu does not process payments or confirm orders.
+The link opens WhatsApp without a recipient. Choose the recipient yourself before sending. Do not call or send messages to the sample numbers. BhavSetu does not process payments or confirm orders.
 
 ### F4 · Manage local data
 
@@ -72,7 +72,8 @@ For a safe import walkthrough, export **Rates CSV** from Admin and load it in Im
 The app reads bundled JSON and overlays local changes. Browser storage uses separate versioned keys.
 
 - `bhavsetu:v1:locale` remembers the language across reloads.
-- `bhavsetu:v1:state` holds local app data. Demo reset clears this key and preserves the language. Export a backup before resetting or clearing browser data.
+- `bhavsetu:v1:basket` remembers basket quantities.
+- `bhavsetu:v1:state` holds local app data. Demo reset clears both the basket and app state and preserves the language. Export a backup before resetting or clearing browser data.
 
 Use fictional data only. A published CSV request contacts its host, and opening a WhatsApp link hands the draft to an external service.
 

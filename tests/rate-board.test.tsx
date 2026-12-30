@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import marketSeed from '../data/markets.json'
 import rateSeed from '../data/rates-seed.json'
@@ -86,6 +86,18 @@ describe('reference rate board', () => {
     expectMetric(en.rates.tracked, '0')
     expectMetric(en.rates.latest, 'N/A')
     expect(screen.getByText('No rates available for Mudkhed.')).toBeVisible()
+  })
+
+  it('refreshes stale counts at IST midnight without a user action', () => {
+    vi.useFakeTimers()
+    vi.setSystemTime(new Date('2026-12-30T18:29:59Z'))
+    const view = render(<RateBoard />, { wrapper: I18nProvider })
+    selectMarket('itwara-bazar')
+    expectMetric(en.badges.stale, '0')
+    act(() => { vi.advanceTimersByTime(1000) })
+    expectMetric(en.badges.stale, '7')
+    view.unmount()
+    expect(vi.getTimerCount()).toBe(0)
   })
 
   it('uses the current Nanded calendar day by default even before UTC midnight', () => {

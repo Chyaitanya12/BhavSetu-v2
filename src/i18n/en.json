@@ -157,7 +157,7 @@
     "preview": "Preview order slip",
     "copy": "Copy order slip",
     "open": "Open in WhatsApp (Demo)",
-    "previewOnly": "Preview only. Do not send the message to this demo number.",
+    "previewOnly": "Choose a recipient in WhatsApp. Do not message demo numbers.",
     "demoHeader": "Sample order for {{market}}",
     "greeting": "Hello! I’d like to buy these vegetables.",
     "item": "{{name}} — {{quantity}} {{unit}}",

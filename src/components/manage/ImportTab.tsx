@@ -18,7 +18,8 @@ const pageSize = 25
 type Counts = { added: number, overwritten: number, skipped: number }
 type Notice = { key: TranslationKey, params?: Record<string, number> }
 const errors = {
-  invalid_date: 'validation.date', invalid_price: 'validation.price', price_range: 'validation.priceRange',
+  invalid_date: 'validation.date', future_date: 'validation.futureDate',
+  invalid_price: 'validation.price', price_range: 'validation.priceRange',
   unknown_market: 'manage.csvImport.unknown_market', unknown_commodity: 'manage.csvImport.unknown_commodity',
   invalid_unit: 'manage.csvImport.invalid_unit', invalid_rate: 'manage.csvImport.invalid_rate',
   malformed_csv: 'manage.csvImport.malformed_csv', column_count: 'manage.csvImport.column_count',

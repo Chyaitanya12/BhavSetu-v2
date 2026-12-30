@@ -93,7 +93,7 @@ export function OrderSlipPreview(props: PreviewProps) {
     : ''
   // The strict OrderDraft schema has no mode field. Append it before encoding or copying.
   const message = slip ? `${slip}\n\n${t('vendors.fulfillment')} · ${t(`vendors.delivery.${mode}`)}` : ''
-  const url = message ? buildWhatsAppUrl(vendor.whatsappNumber, message) : null
+  const url = message ? buildWhatsAppUrl(message) : null
 
   return (
     <section aria-labelledby="slip-title" className="mt-5 border-t border-stone-200 pt-4">

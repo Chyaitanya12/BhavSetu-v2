@@ -27,6 +27,14 @@ export function quintalToKg(pricePerQuintal?: number | null): number | null {
   return isPrice(pricePerQuintal) ? Math.round(pricePerQuintal) / 100 : null
 }
 
+const nandedCalendar = new Intl.DateTimeFormat('en-CA', {
+  timeZone: 'Asia/Kolkata', year: 'numeric', month: '2-digit', day: '2-digit',
+})
+
+export function nandedDate(now: number): string {
+  return nandedCalendar.format(now)
+}
+
 type DateInput = string | null | undefined
 const businessDate = RateEntrySchema.shape.observedDate
 
