@@ -145,17 +145,29 @@
     },
     "minimum": "Minimum order: {{quantity}} {{unit}}",
     "askingPrice": "Seller’s price",
-    "demoNotice": "These profiles are fictional. Choose the recipient yourself in WhatsApp."
+    "contact": "Demo contact",
+    "fulfillment": "Order method",
+    "quantity": "Order quantity for {{name}} ({{unit}})",
+    "filters": "Market and vegetable filters",
+    "noResults": "No demo sellers match these filters.",
+    "demoNotice": "These sellers are fictional. Do not call or send messages to the sample numbers."
   },
   "whatsapp": {
     "preview": "Preview order slip",
-    "copy": "Copy message",
-    "open": "Open WhatsApp",
+    "copy": "Copy order slip",
+    "open": "Open in WhatsApp (Demo)",
+    "previewOnly": "Preview only. Do not send the message to this demo number.",
     "demoHeader": "Sample order for {{market}}",
     "greeting": "Hello! I’d like to buy these vegetables.",
     "item": "{{name}} — {{quantity}} {{unit}}",
     "confirm": "Please confirm availability and current prices. Thank you!",
-    "excluded": "Items left out because the seller does not offer them: {{count}}."
+    "excluded": "Items left out because the seller does not offer them: {{count}}.",
+    "copied": "Order slip copied.",
+    "copyError": "Couldn’t copy the slip. Select the preview text and copy it manually.",
+    "empty": "Enter a quantity to preview your sample order.",
+    "overStock": "Only {{quantity}} {{unit}} available. Reduce the quantity to continue.",
+    "blocked": "This contact is not approved for demo orders.",
+    "invalid": "Check the selected seller and items before continuing."
   },
   "manage": {
     "title": "Manage rates and listings",
