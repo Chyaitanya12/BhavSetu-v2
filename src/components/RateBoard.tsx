@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { ChartLine, Info, Search, SearchX, ShoppingBasket, Sprout, X } from 'lucide-react'
+import { ChartLine, Info, Search, SearchX, ShoppingBasket, Sprout, Store, X } from 'lucide-react'
 import marketSeed from '../../data/markets.json'
 import rateSeed from '../../data/rates-seed.json'
 import { getLocalizedText } from '../i18n'
@@ -12,6 +12,7 @@ import { LanguageToggle } from './LanguageToggle'
 import { MarketDetails, MarketSelector } from './MarketSelector'
 import { PriceTrendChart } from './PriceTrendChart'
 import { RateComparisonCard } from './RateComparisonCard'
+import { VendorDirectory } from './VendorDirectory'
 
 const { markets } = MarketsSeedSchema.parse(marketSeed)
 const { commodities, rates } = RatesSeedSchema.parse(rateSeed)
@@ -111,10 +112,14 @@ export function RateBoard({ referenceDate = nandedCalendar.format() }: { referen
               <ChartLine aria-hidden size={17} />
               {t('nav.trends')}
             </a>
+            <a href="#vendors" className="flex min-h-11 items-center gap-2 rounded hover:underline focus-visible:outline-2 focus-visible:outline-offset-2">
+              <Store aria-hidden size={17} />
+              {t('nav.vendors')}
+            </a>
           </div>
         </div>
 
-        <div className="mt-3 grid gap-3 sm:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:grid-cols-[1fr_22rem_18rem] lg:items-center">
+        <div id="rate-filters" className="mt-3 grid scroll-mt-5 gap-3 sm:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:grid-cols-[1fr_22rem_18rem] lg:items-center">
           <h2 className="flex items-center gap-3 text-2xl font-bold tracking-tight sm:col-span-2 lg:col-span-1">
             {t('rates.title')}
             <span aria-live="polite" className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-sm font-semibold text-emerald-900">
@@ -156,6 +161,7 @@ export function RateBoard({ referenceDate = nandedCalendar.format() }: { referen
           <BasketCalculator rows={marketRows} marketName={selected ? getLocalizedText(selected.name, locale) : t('market.all')} />
           <PriceTrendChart commodities={commodities} markets={marketsById} marketId={selected?.id} referenceDate={referenceDate} />
         </div>
+        <VendorDirectory markets={marketsById} marketId={selected?.id} commodities={matches} rates={rates} referenceDate={referenceDate} />
       </main>
     </div>
   )
