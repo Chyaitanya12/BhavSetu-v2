@@ -8,10 +8,7 @@ BhavSetu helps households compare wholesale and retail vegetable prices, estimat
 
 ## Live demo & release
 
-| Item | Status |
-| --- | --- |
-| Vercel demo URL | Pending Day 5 deployment |
-| GitHub Release `v1.0.0` | Pending Day 5 publication |
+[Live demo](https://bhavsetu-olive.vercel.app) · [Release v1.0.0](https://github.com/Chyaitanya12/Bhavsetu/releases/tag/v1.0.0)
 
 ## Run locally
 
@@ -42,17 +39,38 @@ The summary shows tracked vegetables, comparable pairs, average markup, stale ra
 
 **Why does markup show N/A?** The 14 seed quotes cover seven vegetables. Retail prices are from Itwara on 28 December 2026 and wholesale prices from Hadgaon (Tamsa) on 22 December 2026. That gives **zero comparable pairs**. Markup requires matching market, commodity, date, variety, grade and unit, plus a positive wholesale price.
 
+![English rate board with market filters and dated retail and wholesale prices](docs/screenshots/home-en.png)
+
+*The board flags a six-day gap between the Itwara and Hadgaon prices.*
+
+<details>
+<summary>Mobile dashboard in Marathi</summary>
+
+![Marathi mobile dashboard with मराठी selected](docs/screenshots/home-mr-mobile.png)
+
+*The mobile summary shows seven vegetables and zero comparable pairs.*
+
+</details>
+
 ### F2 · Estimate a household basket and explore trends
 
 Enter quantities in kg, including fractions such as `0.5`. The basket shows retail and wholesale totals separately, identifies missing prices and calculates savings only for comparable items. Quantities persist in this browser until you clear the basket or reset the demo.
 
 Switch between 7 and 30 days for onion, potato or tomato. The chart and daily table use a separate **synthetic demo** series (`synthetic_demo`) ending 28 December 2026. A window with too few points shows an insufficient-data message.
 
+![Household basket totals beside a seven-day synthetic onion price chart](docs/screenshots/basket-trends.png)
+
+*Savings show as N/A because the retail and wholesale prices come from different markets and dates.*
+
 ### F3 · Preview an order enquiry
 
-Select an in-stock listing from the three fictional profiles. Choose quantity and fulfillment, then preview or copy the order slip in the active language. The WhatsApp link encodes the complete message, including Devanagari text.
+Select an in-stock listing from the three fictional profiles. Choose quantity and fulfillment, then preview or copy the order slip in the active language.
 
-The link opens WhatsApp without a recipient. Choose the recipient yourself before sending. Do not call or send messages to the sample numbers. BhavSetu does not process payments or confirm orders.
+BhavSetu appends the full encoded draft, including Devanagari text, to `https://wa.me/?text=`. WhatsApp opens without a recipient. Choose who receives the message before sending. Do not call or send messages to the sample numbers. BhavSetu does not process payments or confirm orders.
+
+![Demo vendor directory, order preview and corresponding WhatsApp message](docs/screenshots/vendors-whatsapp.png)
+
+*The same sample enquiry for 30 kg of onions appears in the preview and in WhatsApp.*
 
 ### F4 · Manage local data
 
@@ -65,7 +83,13 @@ The four tabs at `/manage` operate in the current browser. They do not provide a
 | Community | Preview a reported price against a positive baseline. Deviations of **±60% or more** are flagged. Reports stay local and pending review, separate from accepted rates. |
 | Import | Upload a CSV or use a published Google Sheet HTTPS CSV link. Review errors and duplicates, choose skip or overwrite, then explicitly confirm valid rows. |
 
-For a safe import walkthrough, export **Rates CSV** from Admin and load it in Import. The existing rows appear as duplicates. Use **Clear** to discard the preview. Imports accept up to 2 MiB, require the export columns and reject HTML responses. Enable conversion for raw quintal rows. If sharing settings or browser cross-origin rules block a sheet, upload the CSV locally.
+For a safe import walkthrough, export **Rates CSV** from Admin and load it in Import. The existing rows appear as duplicates. Use **Clear** to discard the preview.
+
+Imports accept up to 2 MiB, require the export columns and reject HTML responses. The preview rejects rows whose `observedDate` falls after the current date in India (`Asia/Kolkata`). Only valid rows can be applied. Enable conversion for raw quintal rows. If sharing settings or browser cross-origin rules block a sheet, upload the CSV locally.
+
+![Manage page with Admin selected alongside Vendor, Community and Import rates](docs/screenshots/manage-tabs.png)
+
+*Admin lets you enter prices per kg or per quintal, export rates and reset the demo.*
 
 ## Data and privacy
 
