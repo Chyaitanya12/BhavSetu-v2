@@ -4,7 +4,7 @@
 
 BhavSetu helps households in Nanded, Maharashtra compare vegetable prices, estimate a basket and prepare an order enquiry. The v2 agent console lets you inspect which local records support a price summary, see why an audit failed and decide whether to approve a passing run.
 
-**Live BhavSetu-v2 demo on Vercel** — [URL pending deployment]
+**Live BhavSetu-v2 demo on Vercel** — https://bhav-setu-v2.vercel.app/
 
 > **Reference data only.** Bundled prices are dated snapshots. A passing audit confirms agreement with local records. Confirm current rates and availability with the seller.
 
