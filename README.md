@@ -1,14 +1,34 @@
-# BhavSetu
+# BhavSetu v2.0
 
-**EN · हिन्दी · मराठी** — A local-first agricultural price dashboard for Nanded, Maharashtra.
+**English · हिन्दी · मराठी** | Zyrelyx Global AI Hackathon | [Chyaitanya12/BhavSetu-v2](https://github.com/Chyaitanya12/BhavSetu-v2)
 
-BhavSetu helps households compare wholesale and retail vegetable prices, estimate a shopping basket and prepare an order enquiry for a demo farmer or vendor. Built for the GeeksforGeeks × OpenAI Build with Codex One-Month Challenge.
+BhavSetu helps households in Nanded, Maharashtra compare vegetable prices, estimate a basket and prepare an order enquiry. The v2 agent console lets you inspect which local records support a price summary, see why an audit failed and decide whether to approve a passing run.
 
-> **Reference data only.** The bundled prices are dated snapshots, not live mandi rates. Check the market, observation date and source before using a price. Confirm current prices and availability independently.
+**Live BhavSetu-v2 demo on Vercel** — [URL pending deployment]
 
-## Live demo & release
+> **Reference data only.** Bundled prices are dated snapshots. A passing audit confirms agreement with local records. Confirm current rates and availability with the seller.
 
-[Live demo](https://bhavsetu-olive.vercel.app) · [Release v1.0.0](https://github.com/Chyaitanya12/Bhavsetu/releases/tag/v1.0.0)
+## v1.0.0 → v2.0.0 Evolution & Pre-Existing Code Disclosure
+
+This separate `BhavSetu-v2` repository builds on an existing MIT-licensed project. The dashboard and management features predate the Zyrelyx submission.
+
+| Milestone | Scope | Verification |
+| --- | --- | --- |
+| **Pre-existing v1.0.0** · tag `v1.0.0`, commit `7ce8963` | Open-source, local-first EN/HI/MR dashboard for 23 Nanded district markets and 7 vegetable commodities. The original GeeksforGeeks × OpenAI Build with Codex project included `/`, `/manage`, basket calculations, trends, vendor enquiries and local updates. | [303/303 tests across 13 files](docs/evidence-log.md) |
+| **v2.0.0 additions** · branch `feat/agentic-orchestrator` | [Planner, Tool Runner, Auditor, Orchestrator and optional BYO-LLM adapter](src/lib/agents/). The lazy-loaded [agent console](src/components/AgentPage.tsx) adds an incremental trace, step and total latency in ms, a raw JSON toggle, human review and EN/HI/MR translation parity. | 334/334 tests across 16 files, including the baseline suite |
+
+The v2.0.0 label identifies the release target. The private npm package still uses its scaffold version, `0.0.0`.
+
+## Execution Modes & Security
+
+| Mode | Execution and data sharing | Verification |
+| --- | --- | --- |
+| **Deterministic (Default, Local, Zero API)** | Once the app and console have loaded, runs work offline with zero network calls and zero paid APIs. The same request, local snapshot and IST date reproduce the same proposal and verdict. Run IDs, timestamps and timings vary. | Local tools produce a quote count, an example and its freshness flag. Zod and the deterministic Auditor check the result. |
+| **BYO-LLM (Optional, In-Memory Key)** | The browser sends your goal, IST date and scoped price records to an OpenAI-compatible HTTPS Chat Completions endpoint. The provider receives the key in the Authorization header and may charge for usage. | The model can only propose JSON claims. The same Zod schemas and deterministic Auditor check this untrusted output. The model cannot invoke tools or approve runs. |
+
+**Use only a trusted provider.** The app holds the key in React state and clears it on **Clear key**, base URL change, mode switch, cancellation, unmount or refresh. It never saves the key to `localStorage`, `sessionStorage`, cookies, URLs, application logs or JSON traces. Enter it only in the masked field. The trace includes the goal, records, mode and, for BYO-LLM, model name. Review these before sharing.
+
+**Provider testing is mocked.** Live compatibility has not been tested with a paid key. The provider must support browser cross-origin requests (CORS) and JSON responses. You can switch back to deterministic mode without a key.
 
 ## Run locally
 
@@ -19,9 +39,21 @@ npm ci
 npm run dev
 ```
 
-Open the local URL printed by Vite. Start at `/` or choose **Manage** to open `/manage`. No backend, paid APIs, environment variables or secrets are required.
+Open the local URL printed by Vite. The default walkthrough requires no backend, environment variables or API key.
 
-## Try the four features
+| Route | What to do |
+| --- | --- |
+| `/` | Compare rates, estimate a basket, inspect trends and preview vendor enquiries. |
+| `/manage` | Edit local data, review reports and preview imports. |
+| `/agent` | Run a scoped analysis, inspect evidence and review a proposal. |
+
+### Try a failed audit and a passing run
+
+1. Open `/agent` in deterministic mode. Select **Onion** and enter **Check trends and outliers**. Use the selectors to scope records. The English keywords add optional tools.
+2. Enable **Simulate audit failure** and choose **Run agent**. Compare the price record count with the proposed count. The extra quote triggers `REJECT` on the grounding rule and blocks both review buttons.
+3. Turn simulation off and rerun with the bundled data. Inspect the `PASS` checks and **Raw JSON trace**, then choose **Approve** or **Reject**. Only the in-memory trace changes.
+
+## Dashboard and management features
 
 ### F1 · Compare market rates
 
@@ -103,11 +135,14 @@ Use fictional data only. A published CSV request contacts its host, and opening 
 
 ## Architecture
 
+See [ARCHITECTURE.md](ARCHITECTURE.md) for the agent pipeline, audit rules and approval boundary.
+
 React and TypeScript run on Vite with Tailwind CSS. Zod validates data, Recharts draws trends, and Vitest with Testing Library covers domain logic and browser interactions.
 
 ```text
 src/lib/             Pricing, baskets, trends, schemas, storage, CSV and order slips
-src/components/      Rate board, directory and manage/ tabs
+src/lib/agents/      Agent pipeline, provider adapter and unit tests
+src/components/      Rate board, directory, manage/ tabs and agent console
 src/i18n/            English, Hindi and Marathi dictionaries, helpers and provider
 data/                Markets, commodities and rates, demo vendors and synthetic trends
 tests/               Unit, translation parity and component tests
