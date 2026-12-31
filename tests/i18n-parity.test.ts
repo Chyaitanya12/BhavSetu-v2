@@ -17,7 +17,7 @@ import type { OrderDraft } from '../src/types'
 
 const dictionaries = { en, hi, mr }
 const namespaces = [
-  'app', 'nav', 'common', 'market', 'rates', 'badges', 'basket',
+  'app', 'agent', 'nav', 'common', 'market', 'rates', 'badges', 'basket',
   'trends', 'vendors', 'whatsapp', 'manage', 'validation', 'errors',
 ]
 

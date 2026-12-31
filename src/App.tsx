@@ -1,13 +1,16 @@
-import { useEffect, useState } from 'react'
-import { Home, Settings2, X } from 'lucide-react'
+import { lazy, Suspense, useEffect, useState } from 'react'
+import { Bot, Home, Settings2, X } from 'lucide-react'
 import { RateBoard } from './components/RateBoard'
 import { ManagePage } from './components/ManagePage'
 import { useAppState } from './hooks/useAppState'
 import { I18nProvider } from './i18n/I18nContext'
 import { useI18n } from './i18n/useI18n'
 
+const AgentPage = lazy(() => import('./components/AgentPage').then(module => ({ default: module.AgentPage })))
+
 function currentPath() {
-  return window.location.pathname === '/manage' ? '/manage' : '/'
+  const path = window.location.pathname
+  return path === '/manage' || path === '/agent' ? path : '/'
 }
 
 function Shell() {
@@ -29,8 +32,8 @@ function Shell() {
   return (
     <div className="min-h-dvh bg-[#f6f8f5] text-stone-900">
       <nav aria-label={t('app.title')} className="border-b border-white/15 bg-[#104a3c] text-white">
-        <div className="mx-auto flex max-w-7xl gap-1 px-4 py-2 sm:px-6 lg:px-8">
-          {([['/', 'manage.home', Home], ['/manage', 'nav.manage', Settings2]] as const).map(([href, label, Icon]) => (
+        <div className="mx-auto flex max-w-7xl flex-wrap gap-1 px-4 py-2 sm:px-6 lg:px-8">
+          {([['/', 'manage.home', Home], ['/manage', 'nav.manage', Settings2], ['/agent', 'nav.agent', Bot]] as const).map(([href, label, Icon]) => (
             <a key={href} href={href} aria-current={path === href ? 'page' : undefined}
               className="flex min-h-11 items-center gap-2 rounded-xl px-4 text-sm font-semibold hover:bg-white/10 focus-visible:outline-2 aria-[current=page]:bg-white aria-[current=page]:text-emerald-950"
               onClick={event => {
@@ -52,7 +55,15 @@ function Shell() {
           </button>
         </div>
       )}
-      {path === '/manage' ? <ManagePage key={data.generation} data={data} /> : <RateBoard rates={data.rates} vendors={data.vendors} />}
+      {path === '/agent' ? (
+        <Suspense fallback={<progress aria-label={t('agent.title')} />}>
+          <AgentPage />
+        </Suspense>
+      ) : path === '/manage' ? (
+        <ManagePage key={data.generation} data={data} />
+      ) : (
+        <RateBoard rates={data.rates} vendors={data.vendors} />
+      )}
     </div>
   )
 }
