@@ -4,9 +4,10 @@ import { StoredRateSchema } from '../storage'
 
 const id = z.string().trim().min(1)
 const scope = z.strictObject({ marketId: id.optional(), commodityId: id.optional() })
-export const AgentRunRequestSchema = scope.extend({
-  goal: id, mode: z.literal('deterministic'), simulateAuditFailure: z.boolean().optional(),
-})
+export const AgentRunRequestSchema = z.discriminatedUnion('mode', [
+  scope.extend({ goal: id, mode: z.literal('deterministic'), simulateAuditFailure: z.boolean().optional() }),
+  scope.extend({ goal: id, mode: z.literal('byo_llm'), model: id }),
+])
 export type AgentRunRequest = z.infer<typeof AgentRunRequestSchema>
 
 export const ToolStepSchema = scope.extend({
@@ -54,9 +55,12 @@ export type AuditorVerdict = z.infer<typeof AuditorVerdictSchema>
 export const RunTraceSchema = z.strictObject({
   ...timing, runId: z.uuid(), request: AgentRunRequestSchema, plan: ExecutionPlanSchema,
   storageStatus: z.enum(['ok', 'empty', 'corrupted', 'unsupported_version', 'storage_unavailable']),
-  steps: z.array(ToolResultSchema), proposal: ProposalSchema, auditor: AuditorVerdictSchema,
+  steps: z.array(ToolResultSchema), proposal: z.union([
+    ProposalSchema, z.strictObject({ count: z.null(), example: z.null(), stale: z.null() }),
+  ]), auditor: AuditorVerdictSchema,
   approvalStatus: z.enum(['pending', 'approved', 'rejected']),
-}).refine(t => t.steps.length === t.plan.steps.length &&
+}).refine(t => (t.proposal.count !== null || t.auditor.verdict === 'REJECT') &&
+  t.steps.length === t.plan.steps.length &&
   t.steps.every((r, i) => JSON.stringify(r.step) === JSON.stringify(t.plan.steps[i])) &&
   (t.approvalStatus !== 'approved' || t.auditor.verdict === 'PASS'))
 export type RunTrace = z.infer<typeof RunTraceSchema>

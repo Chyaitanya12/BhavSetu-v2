@@ -1,26 +1,32 @@
+import { ByoError, proposeWithLlm, validateProvider, type ByoOptions } from './byoLlm'
 import { isRateStale, nandedDate } from '../pricing'
 import { auditRun } from './auditor'
 import { planRun } from './planner'
 import { createToolRunner } from './toolRunner'
 import {
   AgentRunRequestSchema, RunTraceSchema, type AuditorVerdict, type ExecutionPlan,
-  type Proposal, type RunTrace, type ToolResult,
+  type RunTrace, type ToolResult,
 } from './types'
 
 export type AgentEvent =
   | { type: 'planned', plan: ExecutionPlan }
   | { type: 'step', result: ToolResult }
-  | { type: 'audited', auditor: AuditorVerdict, proposal: Proposal }
+  | { type: 'audited', auditor: AuditorVerdict, proposal: RunTrace['proposal'] }
   | { type: 'pending', trace: RunTrace }
 
-export async function runAgent(input: unknown, onEvent?: (event: AgentEvent) => void | Promise<void>) {
+export async function runAgent(input: unknown, onEvent?: (event: AgentEvent) => void | Promise<void>,
+  provider?: ByoOptions) {
   const start = performance.now()
   const now = Date.now()
   const today = nandedDate(now)
   const request = AgentRunRequestSchema.parse(input)
+  const options = request.mode === 'byo_llm' ? validateProvider(provider, request) : undefined
   const plan = planRun(request)
   const runner = createToolRunner()
-  const emit = (event: AgentEvent) => onEvent?.(structuredClone(event))
+  const emit = (event: AgentEvent) => {
+    if (options && JSON.stringify(event).includes(options.apiKey)) throw new ByoError('invalidConfig')
+    return onEvent?.(structuredClone(event))
+  }
   await emit({ type: 'planned', plan })
   const steps: ToolResult[] = []
   for (const step of plan.steps) {
@@ -31,10 +37,12 @@ export async function runAgent(input: unknown, onEvent?: (event: AgentEvent) => 
   const prices = steps.find(r => r.payload?.tool === 'prices')?.payload
   const rows = prices?.tool === 'prices' ? prices.rows : []
   const example = rows[0] ?? null
-  const proposal = {
-    count: rows.length + (request.simulateAuditFailure ? 1 : 0),
-    example, stale: example ? isRateStale(example.observedDate, today) : null,
-  }
+  const proposal = request.mode === 'deterministic'
+    ? {
+        count: rows.length + (request.simulateAuditFailure ? 1 : 0),
+        example, stale: example ? isRateStale(example.observedDate, today) : null,
+      }
+    : await proposeWithLlm(options, request.model, request.goal, prices ?? null, today)
   const auditor = auditRun(request, steps, proposal, runner, today)
   await emit({ type: 'audited', auditor, proposal })
   const trace = RunTraceSchema.parse({

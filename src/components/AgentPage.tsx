@@ -1,9 +1,9 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Activity, Play, ShieldCheck } from 'lucide-react'
 import { useI18n } from '../i18n/useI18n'
 import { commodities, markets } from '../lib/managedData'
 import {
-  approveRun, rejectRun, runAgent, type AgentEvent, type AgentRunRequest,
+  approveRun, rejectRun, runAgent, ByoError, type ByoErrorCode, type AgentEvent, type AgentRunRequest,
   type AuditorVerdict, type RunTrace,
 } from '../lib/agents'
 import { LanguageToggle } from './LanguageToggle'
@@ -83,7 +83,7 @@ function Trace({ events, trace }: { events: AgentEvent[], trace?: RunTrace }) {
           </ol>
         </section>
         {audit && <>
-          <p className="rounded-xl bg-stone-100 p-3 text-sm">{t('agent.claim', { count: audit.proposal.count })}</p>
+          <p className="rounded-xl bg-stone-100 p-3 text-sm">{audit.proposal.count === null ? t('agent.invalidClaim') : t('agent.claim', { count: audit.proposal.count })}</p>
           <Audit auditor={audit.auditor} />
         </>}
       </>}
@@ -96,32 +96,59 @@ export function AgentPage() {
   const [events, setEvents] = useState<AgentEvent[]>([])
   const [trace, setTrace] = useState<RunTrace>()
   const [running, setRunning] = useState(false)
-  const [error, setError] = useState(false)
+  const [error, setError] = useState<ByoErrorCode | 'error'>()
+  const [remote, setRemote] = useState(false)
+  const [apiKey, setApiKey] = useState('')
+  const active = useRef<AbortController | null>(null)
+
+  function clearKey() {
+    if (active.current) setEvents([])
+    active.current?.abort()
+    active.current = null
+    setApiKey('')
+    setRunning(false)
+    setError(undefined)
+  }
+
+  useEffect(() => () => {
+    active.current?.abort()
+    setApiKey('')
+  }, [])
+
   const blocked = trace?.auditor.verdict === 'REJECT'
-  const disabled = blocked || trace?.approvalStatus !== 'pending' || error
+  const disabled = blocked || trace?.approvalStatus !== 'pending' || !!error
 
   async function start(form: FormData) {
-    const request: AgentRunRequest = {
-      mode: 'deterministic', goal,
+    const controller = new AbortController()
+    active.current = controller
+    const scope = {
+      goal,
       marketId: form.get('marketId')?.toString() || undefined,
       commodityId: form.get('commodityId')?.toString() || undefined,
-      simulateAuditFailure: form.has('simulateAuditFailure'),
     }
-    setError(false)
+    const request: AgentRunRequest = remote
+      ? { ...scope, mode: 'byo_llm', model: String(form.get('model')).trim() }
+      : { ...scope, mode: 'deterministic', simulateAuditFailure: form.has('simulateAuditFailure') }
+    setError(undefined)
     setTrace(undefined)
     setEvents([])
     setRunning(true)
     try {
-      setTrace(await runAgent(request, async event => {
+      const result = await runAgent(request, async event => {
+        if (controller.signal.aborted) throw new ByoError('cancelled')
         if (event.type === 'pending') return
         setEvents(previous => [...previous, event])
         // Let the browser paint each stage before the next synchronous tool.
         await new Promise<void>(resolve => requestAnimationFrame(() => resolve()))
-      }))
-    } catch {
-      setError(true)
+      }, remote ? { apiKey, baseUrl: String(form.get('baseUrl')).trim(), signal: controller.signal } : undefined)
+      if (!controller.signal.aborted) setTrace(result)
+    } catch (cause) {
+      if (!controller.signal.aborted) setError(cause instanceof ByoError ? cause.code : 'error')
     } finally {
-      setRunning(false)
+      if (active.current === controller) {
+        active.current = null
+        setRunning(false)
+      }
     }
   }
 
@@ -130,7 +157,7 @@ export function AgentPage() {
     try {
       setTrace(action(trace))
     } catch {
-      setError(true)
+      setError('error')
     }
   }
 
@@ -144,10 +171,39 @@ export function AgentPage() {
         event.preventDefault()
         if (!running && goal.trim()) void start(new FormData(event.currentTarget))
       }}>
-        <div className="flex flex-wrap items-center gap-2 text-sm">
-          {t('agent.mode')}
-          <span className="rounded-full bg-emerald-50 px-3 py-1 font-semibold text-emerald-900">{t('agent.local')}</span>
-        </div>
+        <fieldset className="space-y-2 text-sm">
+          <legend className="font-semibold">{t('agent.mode')}</legend>
+          {(['local', 'byo'] as const).map(mode => (
+            <label key={mode} className="flex cursor-pointer items-center gap-2 rounded-xl border border-stone-200 p-3 has-checked:bg-emerald-50">
+              <input type="radio" name="mode" value={mode} checked={remote === (mode === 'byo')}
+                className="accent-emerald-800" onChange={() => {
+                  clearKey()
+                  setEvents([])
+                  setTrace(undefined)
+                  setRemote(mode === 'byo')
+                }} />
+              {t(`agent.${mode}`)}
+            </label>
+          ))}
+        </fieldset>
+        {remote && <div className="space-y-3 text-sm">
+          <p className="rounded-xl bg-amber-50 p-3 text-amber-950">{t('agent.privacy')}</p>
+          <label className="block">{t('agent.baseUrl')}
+            <input className={field} name="baseUrl" type="url" required disabled={running}
+              defaultValue="https://api.openai.com/v1" onChange={clearKey} />
+          </label>
+          <label className="block">{t('agent.model')}
+            <input className={field} name="model" required disabled={running} defaultValue="gpt-4o-mini" />
+          </label>
+          <label className="block">{t('agent.key')}
+            <input className={field} type="password" autoComplete="off" spellCheck={false}
+              disabled={running} value={apiKey} onChange={event => setApiKey(event.target.value)} />
+          </label>
+          <button type="button" className={button + ' border border-stone-300'} onClick={clearKey}>
+            {t('agent.clearKey')}
+          </button>
+          {running && <button type="button" className={button} onClick={clearKey}>{t('common.cancel')}</button>}
+        </div>}
         <fieldset disabled={running} className="min-w-0 space-y-4 text-sm font-semibold">
           <label className="block">{t('agent.goal')}
             <textarea required rows={3} className={field} value={goal} aria-describedby="goal-hint"
@@ -161,10 +217,10 @@ export function AgentPage() {
                 {items.map(item => <option key={item.id} value={item.id}>{item.name[locale]}</option>)}
               </select>
             </label>)}
-          <label className="flex min-h-11 items-center gap-3 rounded-xl bg-amber-50 px-3 text-amber-950">
+          {remote ? <p>{t('agent.simulationNote')}</p> : <label className="flex min-h-11 items-center gap-3 rounded-xl bg-amber-50 px-3 text-amber-950">
             <input type="checkbox" className="size-4 accent-amber-800" name="simulateAuditFailure" />
             {t('agent.simulate')}
-          </label>
+          </label>}
           <button disabled={!goal.trim() || running} className={primary + ' flex w-full items-center justify-center gap-2'}>
             <Play size={16} aria-hidden />{t(running ? 'agent.running' : 'agent.run')}
           </button>
@@ -175,7 +231,7 @@ export function AgentPage() {
       </form>
       <div className="min-w-0 space-y-5">
         <Trace events={events} trace={trace} />
-        {error && <p role="alert" className="text-red-800">{t('agent.error')}</p>}
+        {error && <p role="alert" className="text-red-800">{t(`agent.${error}`)}</p>}
         {trace && <section className={panel}>
           <h2 className="font-bold">{t('agent.review')}</h2>
           <p className="break-words text-sm">{trace.request.goal}</p>
